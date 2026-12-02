@@ -88,38 +88,15 @@
                         Products
                     </a>
                     <a
-                        href="#orders"
+                        href="{{ route('orders') }}"
                         class="text-[#5c5953] hover:text-[#1e1e1c] font-medium px-4 py-2 rounded-full transition"
                     >
                         Orders
                     </a>
                 </nav>
 
-                <!-- Right: User Profile & Bag Icon -->
-                <div class="flex items-center gap-3.5">
-                    <div class="relative group">
-                        <button type="button" class="inline-flex items-center gap-2 text-xs font-medium text-[#3b3935] hover:text-[#1e1e1c] py-1 cursor-pointer focus:outline-none">
-                            <svg class="w-4 h-4 text-[#4a4843]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="12" cy="7" r="4"></circle>
-                            </svg>
-                            <span>{{ $shortName }}</span>
-                            <svg class="w-3.5 h-3.5 text-[#7a766e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </button>
-                    </div>
-
-                    <div class="h-4 w-px bg-[#e5dfd3]"></div>
-
-                    <button type="button" aria-label="Keranjang" class="text-[#3b3935] hover:text-[#24583c] p-1 transition cursor-pointer">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                            <line x1="3" y1="6" x2="21" y2="6"></line>
-                            <path d="M16 10a4 4 0 0 1-8 0"></path>
-                        </svg>
-                    </button>
-                </div>
+                <!-- Right: Interactive User Profile Dropdown & Bag Icon -->
+                @include('partials.user-dropdown')
             </header>
 
             <!-- Hero Card: Mengenal TYP / Herbal Drink -->

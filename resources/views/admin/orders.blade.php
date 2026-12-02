@@ -14,7 +14,7 @@
 
         <!-- Active Orders Badge -->
         <div class="bg-[#e8f1eb] border border-[#dce8e0] rounded-xl px-5 py-3.5 inline-flex items-baseline gap-3 self-start sm:self-center shrink-0">
-            <span id="active-orders-count" class="text-[22px] font-bold text-[#1b4d2e] leading-none">4</span>
+            <span id="active-orders-count" class="text-[22px] font-bold text-[#1b4d2e] leading-none">0</span>
             <span class="text-xs font-medium text-[#4a6453]">pesanan aktif</span>
         </div>
     </div>
@@ -27,7 +27,7 @@
                 data-filter="all"
                 data-label="Semua pesanan"
                 onclick="filterOrders('all', 'Semua pesanan')"
-                class="order-filter-btn bg-[#eef3ef] hover:bg-[#dfe9e1] text-[#1e5631] font-bold text-xs px-4 py-2.5 rounded-lg transition cursor-pointer"
+                class="order-filter-btn bg-[#dce8df] text-[#164225] font-bold text-xs px-4 py-2.5 rounded-lg transition cursor-pointer"
             >
                 Filter Semua
             </button>
@@ -113,137 +113,7 @@
                     </tr>
                 </thead>
                 <tbody id="orders-tbody" class="divide-y divide-[#ece8df] text-xs">
-                    <!-- Row 1: TYP-261112-001 -->
-                    <tr class="hover:bg-[#faf9f5]/60 transition">
-                        <td class="py-4 pl-4 pr-4">
-                            <div class="font-bold text-[13px] text-[#18221b]">TYP-261112-001</div>
-                            <div class="font-semibold text-[13px] text-[#18221b] mt-0.5">Nadia Putri</div>
-                            <div class="text-[11.5px] text-[#8c9188] mt-1">Klojen, Kota Malang</div>
-                        </td>
-                        <td class="py-4 px-4">
-                            <div class="font-bold text-[13.5px] text-[#18221b]">Rp 150.000</div>
-                            <div class="text-[11px] text-[#8c9188] mt-1">10 botol · 12 Nov 2026</div>
-                        </td>
-                        <td class="py-4 px-4">
-                            <div>
-                                <span class="font-bold text-[#1e6f3d]">Lunas</span>
-                                <span class="text-[#5a6057]"> · QRIS</span>
-                            </div>
-                            <div class="text-[11px] text-[#8c9188] mt-1">Payment gateway terverifikasi</div>
-                        </td>
-                        <td class="py-4 px-4">
-                            <div class="font-bold text-[#b45309]">Sedang diracik</div>
-                            <div class="text-[11px] text-[#7a7f76] mt-1">Alokasi batch FEFO tersedia</div>
-                        </td>
-                        <td class="py-4 pl-4 pr-4 whitespace-nowrap">
-                            <button
-                                type="button"
-                                onclick="openOrderDetailModal(0)"
-                                class="bg-[#eef3ef] hover:bg-[#dfe9e1] text-[#1e5631] font-semibold text-xs px-5 py-2.5 rounded-lg transition cursor-pointer"
-                            >
-                                Detail pesanan
-                            </button>
-                        </td>
-                    </tr>
-
-                    <!-- Row 2: TYP-261112-002 -->
-                    <tr class="hover:bg-[#faf9f5]/60 transition">
-                        <td class="py-4 pl-4 pr-4">
-                            <div class="font-bold text-[13px] text-[#18221b]">TYP-261112-002</div>
-                            <div class="font-semibold text-[13px] text-[#18221b] mt-0.5">Bima Pratama</div>
-                            <div class="text-[11.5px] text-[#8c9188] mt-1">Lowokwaru, Kota Malang</div>
-                        </td>
-                        <td class="py-4 px-4">
-                            <div class="font-bold text-[13.5px] text-[#18221b]">Rp 120.000</div>
-                            <div class="text-[11px] text-[#8c9188] mt-1">8 botol · 12 Nov 2026</div>
-                        </td>
-                        <td class="py-4 px-4">
-                            <div>
-                                <span class="font-bold text-[#1e6f3d]">Lunas</span>
-                                <span class="text-[#5a6057]"> · BCA VA</span>
-                            </div>
-                            <div class="text-[11px] text-[#8c9188] mt-1">Payment gateway terverifikasi</div>
-                        </td>
-                        <td class="py-4 px-4">
-                            <div class="font-bold text-[#b45309]">Dikemas ice pack 4&deg;C</div>
-                            <div class="text-[11px] text-[#7a7f76] mt-1">Alokasi batch FEFO tersedia</div>
-                        </td>
-                        <td class="py-4 pl-4 pr-4 whitespace-nowrap">
-                            <button
-                                type="button"
-                                onclick="openOrderDetailModal(1)"
-                                class="bg-[#eef3ef] hover:bg-[#dfe9e1] text-[#1e5631] font-semibold text-xs px-5 py-2.5 rounded-lg transition cursor-pointer"
-                            >
-                                Detail pesanan
-                            </button>
-                        </td>
-                    </tr>
-
-                    <!-- Row 3: TYP-261111-003 -->
-                    <tr class="hover:bg-[#faf9f5]/60 transition">
-                        <td class="py-4 pl-4 pr-4">
-                            <div class="font-bold text-[13px] text-[#18221b]">TYP-261111-003</div>
-                            <div class="font-semibold text-[13px] text-[#18221b] mt-0.5">Sinta Maharani</div>
-                            <div class="text-[11.5px] text-[#8c9188] mt-1">Blimbing, Kota Malang</div>
-                        </td>
-                        <td class="py-4 px-4">
-                            <div class="font-bold text-[13.5px] text-[#18221b]">Rp 135.000</div>
-                            <div class="text-[11px] text-[#8c9188] mt-1">9 botol · 11 Nov 2026</div>
-                        </td>
-                        <td class="py-4 px-4">
-                            <div>
-                                <span class="font-bold text-[#1e6f3d]">Lunas</span>
-                                <span class="text-[#5a6057]"> · QRIS</span>
-                            </div>
-                            <div class="text-[11px] text-[#8c9188] mt-1">Payment gateway terverifikasi</div>
-                        </td>
-                        <td class="py-4 px-4">
-                            <div class="font-bold text-[#b45309]">Kurir menuju lokasi</div>
-                            <div class="text-[11px] text-[#7a7f76] mt-1">Alokasi batch FEFO tersedia</div>
-                        </td>
-                        <td class="py-4 pl-4 pr-4 whitespace-nowrap">
-                            <button
-                                type="button"
-                                onclick="openOrderDetailModal(2)"
-                                class="bg-[#eef3ef] hover:bg-[#dfe9e1] text-[#1e5631] font-semibold text-xs px-5 py-2.5 rounded-lg transition cursor-pointer"
-                            >
-                                Detail pesanan
-                            </button>
-                        </td>
-                    </tr>
-
-                    <!-- Row 4: TYP-261111-004 -->
-                    <tr class="hover:bg-[#faf9f5]/60 transition">
-                        <td class="py-4 pl-4 pr-4">
-                            <div class="font-bold text-[13px] text-[#18221b]">TYP-261111-004</div>
-                            <div class="font-semibold text-[13px] text-[#18221b] mt-0.5">Fajar Ramadhan</div>
-                            <div class="text-[11.5px] text-[#8c9188] mt-1">Sukun, Kota Malang</div>
-                        </td>
-                        <td class="py-4 px-4">
-                            <div class="font-bold text-[13.5px] text-[#18221b]">Rp 90.000</div>
-                            <div class="text-[11px] text-[#8c9188] mt-1">6 botol · 11 Nov 2026</div>
-                        </td>
-                        <td class="py-4 px-4">
-                            <div>
-                                <span class="font-bold text-[#1e6f3d]">Lunas</span>
-                                <span class="text-[#5a6057]"> · BCA VA</span>
-                            </div>
-                            <div class="text-[11px] text-[#8c9188] mt-1">Payment gateway terverifikasi</div>
-                        </td>
-                        <td class="py-4 px-4">
-                            <div class="font-bold text-[#b45309]">Sedang diracik</div>
-                            <div class="text-[11px] text-[#7a7f76] mt-1">Alokasi batch FEFO tersedia</div>
-                        </td>
-                        <td class="py-4 pl-4 pr-4 whitespace-nowrap">
-                            <button
-                                type="button"
-                                onclick="openOrderDetailModal(3)"
-                                class="bg-[#eef3ef] hover:bg-[#dfe9e1] text-[#1e5631] font-semibold text-xs px-5 py-2.5 rounded-lg transition cursor-pointer"
-                            >
-                                Detail pesanan
-                            </button>
-                        </td>
-                    </tr>
+                    <!-- Rendered dynamically by JS -->
                 </tbody>
             </table>
         </div>
@@ -254,52 +124,160 @@
         Pembatalan sebelum selesai akan mengembalikan stok ke kode batch asal. Refund ditangani terpisah.
     </p>
 
-    <!-- Modal Detail Pesanan & Update Status Pengiriman -->
-    <div id="order-detail-modal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl border border-[#e6e2d8] w-full max-w-md p-6 shadow-xl text-xs">
-            <div class="flex items-center justify-between pb-3 border-b border-[#ece8df]">
+    <!-- =================================================================== -->
+    <!-- MODAL 1: Detail pesanan & pengiriman                                -->
+    <!-- (media_1795780593238_b8b0a00a.png, cfc404d5, 6b5fad0d, ff9a21c1)    -->
+    <!-- =================================================================== -->
+    <div id="order-detail-modal" onclick="if(event.target === this) closeOrderDetailModal()" class="fixed inset-0 z-50 bg-black/45 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl border border-[#e3ece5] w-full max-w-[660px] p-7 sm:p-8 shadow-2xl my-auto">
+            <!-- Header Row -->
+            <div class="flex items-start justify-between gap-4">
                 <div>
-                    <h3 id="detail-order-code" class="text-base font-bold text-[#18221b]">TYP-261112-001</h3>
-                    <p id="detail-order-customer" class="text-xs text-[#7a7f76] mt-0.5">Nadia Putri · Klojen, Kota Malang</p>
+                    <h3 class="text-[25px] sm:text-[27px] font-bold text-[#143d23] tracking-tight leading-snug">
+                        Detail pesanan &amp; pengiriman
+                    </h3>
+                    <p id="detail-order-code-resi" class="text-[14.5px] text-[#6e746d] mt-2">
+                        TYP-261112-001 · Resi TYP-MLG-001
+                    </p>
                 </div>
-                <button type="button" onclick="closeOrderDetailModal()" class="text-[#7a7f76] hover:text-[#18221b] text-lg leading-none cursor-pointer">&times;</button>
-            </div>
-
-            <div class="mt-4 space-y-3">
-                <div class="bg-[#faf9f5] border border-[#ece8df] rounded-xl p-3.5 space-y-1.5">
-                    <div class="flex justify-between">
-                        <span class="text-[#7a7f76]">Total Pembayaran</span>
-                        <span id="detail-order-total" class="font-bold text-[#18221b]">Rp 150.000 (10 botol)</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-[#7a7f76]">Metode &amp; Status</span>
-                        <span id="detail-order-payment" class="font-semibold text-[#1e6f3d]">Lunas · QRIS</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-[#7a7f76]">Batch Terpotong (FEFO)</span>
-                        <span id="detail-order-batch" class="font-mono-code text-[11px] text-[#3b4039]">BATCH-BK-20261111-01</span>
-                    </div>
-                </div>
-
-                <div>
-                    <label for="detail-status-select" class="block font-semibold text-[#4a4f47] mb-1.5">Perbarui Status Pengiriman</label>
-                    <select id="detail-status-select" class="w-full border border-[#dedad0] rounded-lg px-3 py-2.5 text-xs text-[#18221b] font-medium focus:outline-none focus:border-[#1f4b31]">
-                        <option value="Menunggu bayar">Menunggu bayar</option>
-                        <option value="Sedang diracik">Sedang diracik</option>
-                        <option value="Dikemas ice pack 4°C">Dikemas ice pack 4&deg;C</option>
-                        <option value="Kurir menuju lokasi">Kurir menuju lokasi</option>
-                        <option value="Selesai">Selesai</option>
-                        <option value="Dibatalkan">Dibatalkan</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="mt-5 pt-3 border-t border-[#ece8df] flex items-center justify-end gap-2">
-                <button type="button" onclick="closeOrderDetailModal()" class="px-4 py-2 rounded-lg border border-[#dedad0] text-[#4a4f47] font-semibold hover:bg-[#faf9f5] cursor-pointer">
+                <button
+                    type="button"
+                    onclick="closeOrderDetailModal()"
+                    class="bg-[#eaf0eb] hover:bg-[#dce6de] text-[#1d4d2e] font-bold text-[14px] px-5 py-2.5 rounded-xl transition cursor-pointer shrink-0"
+                >
                     Tutup
                 </button>
-                <button type="button" onclick="saveOrderStatus()" class="px-4 py-2 rounded-lg bg-[#1e5631] hover:bg-[#174226] text-white font-semibold cursor-pointer">
-                    Simpan Status
+            </div>
+
+            <!-- Customer Address & WhatsApp Box -->
+            <div class="mt-5 bg-[#f2f5f2] rounded-2xl p-5">
+                <h4 id="detail-customer-name" class="text-[18px] font-bold text-[#18221b]">Nadia Putri</h4>
+                <p id="detail-customer-address" class="text-[14.5px] text-[#5e645d] mt-1.5">
+                    Jl. Kawi No. 18, Klojen, Kota Malang
+                </p>
+                <p id="detail-customer-wa" class="text-[13px] text-[#6e746d] mt-1.5">
+                    WhatsApp: +62 812-3456-7801 · Data pelanggan contoh
+                </p>
+            </div>
+
+            <!-- Payment Gateway & Total Bayar 2-Col Row -->
+            <div class="mt-5 grid grid-cols-2 gap-4 items-end">
+                <div>
+                    <p class="text-[11.5px] font-bold uppercase tracking-[0.05em] text-[#6e746d]">PAYMENT GATEWAY</p>
+                    <p id="detail-payment-method" class="text-[16px] font-bold text-[#1e5631] mt-1.5">
+                        Lunas · QRIS
+                    </p>
+                </div>
+                <div class="pl-4 sm:pl-12">
+                    <p class="text-[11.5px] font-bold uppercase tracking-[0.05em] text-[#6e746d]">TOTAL BAYAR</p>
+                    <p id="detail-total-bayar" class="text-[22px] sm:text-[24px] font-bold text-[#143d23] mt-1 leading-none">
+                        Rp 150.000
+                    </p>
+                </div>
+            </div>
+
+            <!-- FEFO Allocation Box -->
+            <div class="mt-5 bg-[#f2f5f2] rounded-2xl p-5">
+                <p id="detail-fefo-title" class="text-[13.5px] font-bold text-[#1e5631]">
+                    Alokasi FEFO · 10 botol
+                </p>
+                <div id="detail-fefo-items" class="mt-2.5 space-y-1.5 text-[15px] text-[#1c241e]">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Tracking Delivery Stepper -->
+            <div class="mt-6">
+                <h4 class="text-[18px] font-bold text-[#18221b]">Tracking delivery</h4>
+
+                <!-- 5-Step Circles & Connecting Lines -->
+                <div id="detail-stepper-container" class="mt-4">
+                    <!-- Rendered dynamically by JS -->
+                </div>
+
+                <!-- Status Pesanan Row -->
+                <div class="mt-5 flex items-baseline gap-6">
+                    <span class="text-[13.5px] text-[#6e746d]">Status pesanan</span>
+                    <span id="detail-current-status-text" class="text-[16.5px] font-bold text-[#9a5018]">
+                        Sedang diracik
+                    </span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-5 space-y-3">
+                <button
+                    type="button"
+                    id="detail-advance-btn"
+                    onclick="advanceOrderDeliveryStep()"
+                    class="w-full bg-[#dc7653] hover:bg-[#c96543] text-[#1c1917] font-bold text-[15px] px-5 py-3.5 rounded-xl text-left transition cursor-pointer"
+                >
+                    Kemas dengan ice pack 4&deg;C
+                </button>
+
+                <button
+                    type="button"
+                    id="detail-cancel-trigger-btn"
+                    onclick="openCancelOrderConfirmModal()"
+                    class="w-full bg-[#fdf0f0] hover:bg-[#fae2e2] text-[#b42323] font-bold text-[15px] px-5 py-3.5 rounded-xl text-left transition cursor-pointer"
+                >
+                    Batalkan &amp; kembalikan stok
+                </button>
+            </div>
+
+            <!-- Footnote -->
+            <p class="mt-4 text-[12.5px] text-[#7a7f76]">
+                Simulasi tahapan kurir · tidak menghubungi kurir atau payment gateway.
+            </p>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 2: Batalkan pesanan ini?                                      -->
+    <!-- (media_1795780592391_207bdd6d.png, c811f381, 64bcfea2)              -->
+    <!-- =================================================================== -->
+    <div id="cancel-order-modal" onclick="if(event.target === this) closeCancelOrderModal()" class="fixed inset-0 z-50 bg-black/45 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-[#e3ece5] w-full max-w-[540px] p-7 sm:p-8 shadow-2xl">
+            <div class="flex items-start justify-between gap-4">
+                <h3 class="text-[25px] sm:text-[27px] font-bold text-[#143d23] tracking-tight leading-snug">
+                    Batalkan pesanan ini?
+                </h3>
+                <button
+                    type="button"
+                    onclick="closeCancelOrderModal()"
+                    class="bg-[#eaf0eb] hover:bg-[#dce6de] text-[#1d4d2e] font-bold text-[14px] px-5 py-2.5 rounded-xl transition cursor-pointer shrink-0"
+                >
+                    Tutup
+                </button>
+            </div>
+
+            <p id="cancel-order-code-customer" class="text-[15.5px] text-[#5e645d] mt-3">
+                TYP-261112-001 · Nadia Putri
+            </p>
+
+            <p id="cancel-order-description" class="text-[15px] text-[#5e645d] mt-4 leading-relaxed">
+                10 botol akan dikembalikan ke kode batch asal. Pesanan dikeluarkan dari pendapatan lunas dan jumlah pesanan aktif.
+            </p>
+
+            <p class="text-[13.5px] font-medium text-[#9a5018] mt-4">
+                Refund payment gateway tidak diproses oleh prototipe.
+            </p>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <button
+                    type="button"
+                    onclick="backToOrderDetailFromCancel()"
+                    class="bg-[#eaf0eb] hover:bg-[#dce6de] text-[#1d4d2e] font-bold text-[14.5px] px-5 py-3.5 rounded-xl text-left transition cursor-pointer"
+                >
+                    Kembali ke detail
+                </button>
+
+                <button
+                    type="button"
+                    onclick="confirmCancelOrder()"
+                    class="bg-[#fdf0f0] hover:bg-[#fae2e2] text-[#b42323] font-bold text-[14.5px] px-5 py-3.5 rounded-xl text-left transition cursor-pointer"
+                >
+                    Ya, batalkan pesanan
                 </button>
             </div>
         </div>
@@ -328,67 +306,59 @@
         return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function buildRealtimeOrders() {
-        const today = new Date();
-        const yesterday = addDays(today, -1);
-
-        return [
-            {
-                code: `TYP-${formatYmdShort(today)}-001`,
-                customer: 'Nadia Putri',
-                area: 'Klojen, Kota Malang',
-                totalFormatted: 'Rp 150.000',
-                qtyDate: `10 botol · ${formatDateMed(today)}`,
-                paymentStatus: 'Lunas',
-                paymentMethod: 'QRIS',
-                paymentNote: 'Payment gateway terverifikasi',
-                shippingStatus: 'Sedang diracik',
-                shippingNote: 'Alokasi batch FEFO tersedia',
-                batchCode: `BATCH-BK-${formatYmdFull(yesterday)}-01`
-            },
-            {
-                code: `TYP-${formatYmdShort(today)}-002`,
-                customer: 'Bima Pratama',
-                area: 'Lowokwaru, Kota Malang',
-                totalFormatted: 'Rp 120.000',
-                qtyDate: `8 botol · ${formatDateMed(today)}`,
-                paymentStatus: 'Lunas',
-                paymentMethod: 'BCA VA',
-                paymentNote: 'Payment gateway terverifikasi',
-                shippingStatus: 'Dikemas ice pack 4°C',
-                shippingNote: 'Alokasi batch FEFO tersedia',
-                batchCode: `BATCH-KA-${formatYmdFull(today)}-02`
-            },
-            {
-                code: `TYP-${formatYmdShort(yesterday)}-003`,
-                customer: 'Sinta Maharani',
-                area: 'Blimbing, Kota Malang',
-                totalFormatted: 'Rp 135.000',
-                qtyDate: `9 botol · ${formatDateMed(yesterday)}`,
-                paymentStatus: 'Lunas',
-                paymentMethod: 'QRIS',
-                paymentNote: 'Payment gateway terverifikasi',
-                shippingStatus: 'Kurir menuju lokasi',
-                shippingNote: 'Alokasi batch FEFO tersedia',
-                batchCode: `BATCH-KA-${formatYmdFull(today)}-02`
-            },
-            {
-                code: `TYP-${formatYmdShort(yesterday)}-004`,
-                customer: 'Fajar Ramadhan',
-                area: 'Sukun, Kota Malang',
-                totalFormatted: 'Rp 90.000',
-                qtyDate: `6 botol · ${formatDateMed(yesterday)}`,
-                paymentStatus: 'Lunas',
-                paymentMethod: 'BCA VA',
-                paymentNote: 'Payment gateway terverifikasi',
-                shippingStatus: 'Sedang diracik',
-                shippingNote: 'Alokasi batch FEFO tersedia',
-                batchCode: `BATCH-JM-${formatYmdFull(today)}-01`
-            }
-        ];
+    function formatRpOrders(num) {
+        return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
     }
 
-    let ordersData = buildRealtimeOrders();
+    function loadStoredOrders() {
+        try {
+            const raw = JSON.parse(localStorage.getItem('typ_herbal_orders') || '[]');
+            return raw.map((o, i) => {
+                const items = Array.isArray(o.items) ? o.items : [];
+                const bottles = Number(o.bottles || items.reduce((s, it) => s + Number(it.qty || 0), 0));
+                const grandTotal = Number(o.grandTotal || o.subtotal || 0);
+                const fefoAllocations = items.length
+                    ? items.map(it => `${it.name} × ${it.qty} · ${it.batch || 'BATCH-TYP-01'}`)
+                    : ['Alokasi FEFO tersedia'];
+
+                return {
+                    ...o,
+                    code: o.code || `TYP-00${i + 1}`,
+                    resi: o.resi || `TYP-MLG-00${i + 1}`,
+                    customer: o.customer || 'Pelanggan',
+                    address: o.address || 'Kota Malang',
+                    area: o.area || 'Kota Malang',
+                    whatsapp: o.phone || o.whatsapp || '-',
+                    totalFormatted: formatRpOrders(grandTotal),
+                    bottles,
+                    qtyDate: `${bottles} botol · ${o.dateDisplay || formatDateMed(new Date())}`,
+                    paymentStatus: o.paymentStatus || 'Lunas',
+                    paymentMethod: o.paymentMethod || 'QRIS',
+                    paymentNote: o.paymentNote || 'Payment gateway terverifikasi',
+                    step: Number(o.step || 1),
+                    shippingStatus: o.shippingStatus || 'Menunggu Konfirmasi',
+                    shippingNote: o.shippingNote || 'Alokasi batch FEFO tersedia',
+                    fefoAllocations
+                };
+            });
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveStoredOrders() {
+        localStorage.setItem('typ_herbal_orders', JSON.stringify(ordersData));
+    }
+
+    const DELIVERY_STEPS = [
+        { step: 1, line1: 'Pembayaran', line2: 'terverifikasi', statusName: 'Menunggu Konfirmasi', nextActionLabel: 'Mulai racik pesanan' },
+        { step: 2, line1: 'Sedang', line2: 'diracik', statusName: 'Sedang diracik', nextActionLabel: 'Kemas dengan ice pack 4°C' },
+        { step: 3, line1: 'Ice pack', line2: '4°C', statusName: 'Dikemas ice pack 4°C', nextActionLabel: 'Serahkan ke kurir' },
+        { step: 4, line1: 'Kurir menuju', line2: 'lokasi', statusName: 'Kurir menuju lokasi', nextActionLabel: 'Tandai pesanan tiba' },
+        { step: 5, line1: 'Tiba di', line2: 'tujuan', statusName: 'Selesai', nextActionLabel: null }
+    ];
+
+    let ordersData = loadStoredOrders();
     let currentOrderFilter = 'all';
     let selectedOrderIndex = -1;
 
@@ -426,7 +396,10 @@
 
         const rows = [];
         ordersData.forEach((order, idx) => {
-            if (currentOrderFilter !== 'all' && order.shippingStatus !== currentOrderFilter) {
+            const isMatch = currentOrderFilter === 'all'
+                || order.shippingStatus === currentOrderFilter
+                || (currentOrderFilter === 'Menunggu bayar' && order.shippingStatus === 'Menunggu Konfirmasi');
+            if (!isMatch) {
                 return;
             }
 
@@ -471,7 +444,98 @@
 
         tbody.innerHTML = rows.length
             ? rows.join('')
-            : `<tr><td colspan="5" class="py-8 text-center text-xs text-[#8c9188]">Tidak ada pesanan pada filter ini.</td></tr>`;
+            : `<tr><td colspan="5" class="py-8 text-center text-xs text-[#8c9188]">${ordersData.length === 0 ? 'Belum ada pesanan masuk. Pesanan pelanggan yang dikonfirmasi akan tampil otomatis di sini.' : 'Tidak ada pesanan pada filter ini.'}</td></tr>`;
+    }
+
+    function renderDetailModalContent(order) {
+        document.getElementById('detail-order-code-resi').textContent = `${order.code} · Resi ${order.resi}`;
+        document.getElementById('detail-customer-name').textContent = order.customer;
+        document.getElementById('detail-customer-address').textContent = order.address;
+        document.getElementById('detail-customer-wa').textContent = `WhatsApp: ${order.whatsapp} · Data pelanggan contoh`;
+        document.getElementById('detail-payment-method').textContent = `${order.paymentStatus} · ${order.paymentMethod}`;
+        document.getElementById('detail-total-bayar').textContent = order.totalFormatted;
+        document.getElementById('detail-fefo-title').textContent = `Alokasi FEFO · ${order.bottles} botol`;
+
+        document.getElementById('detail-fefo-items').innerHTML = order.fefoAllocations
+            .map(item => `<div>${item}</div>`)
+            .join('');
+
+        const isCancelled = order.shippingStatus === 'Dibatalkan';
+        const activeStep = isCancelled ? 0 : (order.step || 2);
+
+        // Render 5-step horizontal stepper matching screenshots
+        const circlesRowHtml = [];
+        const labelsRowHtml = [];
+
+        DELIVERY_STEPS.forEach((s, i) => {
+            const isDoneOrCurrent = !isCancelled && s.step <= activeStep;
+            const circleClass = isDoneOrCurrent
+                ? 'bg-[#1f5633] text-white'
+                : 'bg-[#eaf0eb] text-[#687069]';
+            const labelClass = isDoneOrCurrent
+                ? 'text-[#1f5633] font-medium'
+                : 'text-[#687069]';
+
+            circlesRowHtml.push(`
+                <div class="flex items-center ${i < DELIVERY_STEPS.length - 1 ? 'flex-1' : ''}">
+                    <button
+                        type="button"
+                        onclick="setOrderStepDirectly(${s.step})"
+                        title="Tahap ${s.step}: ${s.line1} ${s.line2}"
+                        class="w-8 h-8 rounded-full ${circleClass} font-bold text-[13px] flex items-center justify-center shrink-0 transition cursor-pointer"
+                    >
+                        ${s.step}
+                    </button>
+                    ${i < DELIVERY_STEPS.length - 1 ? `
+                        <div class="h-[2px] flex-1 mx-2 ${(!isCancelled && (s.step + 1) <= activeStep) ? 'bg-[#1f5633]' : 'bg-[#dfe5e0]'}"></div>
+                    ` : ''}
+                </div>
+            `);
+
+            labelsRowHtml.push(`
+                <div class="${labelClass} text-[13px] leading-snug pr-2">
+                    <div>${s.line1}</div>
+                    <div>${s.line2}</div>
+                </div>
+            `);
+        });
+
+        document.getElementById('detail-stepper-container').innerHTML = `
+            <div class="flex items-center w-full pr-6 sm:pr-12">
+                ${circlesRowHtml.join('')}
+            </div>
+            <div class="grid grid-cols-5 gap-1 mt-2.5">
+                ${labelsRowHtml.join('')}
+            </div>
+        `;
+
+        // Update status text & action buttons
+        const statusEl = document.getElementById('detail-current-status-text');
+        const advanceBtn = document.getElementById('detail-advance-btn');
+        const cancelTriggerBtn = document.getElementById('detail-cancel-trigger-btn');
+
+        statusEl.textContent = order.shippingStatus;
+        if (order.shippingStatus === 'Selesai') {
+            statusEl.className = 'text-[16.5px] font-bold text-[#1e6f3d]';
+        } else if (order.shippingStatus === 'Dibatalkan') {
+            statusEl.className = 'text-[16.5px] font-bold text-[#b42323]';
+        } else {
+            statusEl.className = 'text-[16.5px] font-bold text-[#9a5018]';
+        }
+
+        const stepConfig = DELIVERY_STEPS.find(s => s.step === activeStep);
+        if (!isCancelled && stepConfig && stepConfig.nextActionLabel) {
+            advanceBtn.textContent = stepConfig.nextActionLabel;
+            advanceBtn.classList.remove('hidden');
+        } else {
+            advanceBtn.classList.add('hidden');
+        }
+
+        if (isCancelled || order.shippingStatus === 'Selesai') {
+            cancelTriggerBtn.classList.add('hidden');
+        } else {
+            cancelTriggerBtn.classList.remove('hidden');
+        }
     }
 
     function openOrderDetailModal(index) {
@@ -479,12 +543,7 @@
         if (!order) return;
         selectedOrderIndex = index;
 
-        document.getElementById('detail-order-code').textContent = order.code;
-        document.getElementById('detail-order-customer').textContent = `${order.customer} · ${order.area}`;
-        document.getElementById('detail-order-total').textContent = `${order.totalFormatted} (${order.qtyDate})`;
-        document.getElementById('detail-order-payment').textContent = `${order.paymentStatus} · ${order.paymentMethod}`;
-        document.getElementById('detail-order-batch').textContent = order.batchCode;
-        document.getElementById('detail-status-select').value = order.shippingStatus;
+        renderDetailModalContent(order);
 
         const modal = document.getElementById('order-detail-modal');
         modal.classList.remove('hidden');
@@ -497,23 +556,85 @@
         modal.classList.remove('flex');
     }
 
-    function saveOrderStatus() {
+    function advanceOrderDeliveryStep() {
         if (selectedOrderIndex < 0 || !ordersData[selectedOrderIndex]) return;
-        const newStatus = document.getElementById('detail-status-select').value;
-        ordersData[selectedOrderIndex].shippingStatus = newStatus;
+        const order = ordersData[selectedOrderIndex];
+        if (order.shippingStatus === 'Dibatalkan' || order.step >= 5) return;
 
-        if (newStatus === 'Dibatalkan') {
-            ordersData[selectedOrderIndex].shippingNote = 'Stok dikembalikan ke batch asal';
-        } else {
-            ordersData[selectedOrderIndex].shippingNote = 'Alokasi batch FEFO tersedia';
+        order.step += 1;
+        const nextStepObj = DELIVERY_STEPS.find(s => s.step === order.step);
+        if (nextStepObj) {
+            order.shippingStatus = nextStepObj.statusName;
+            order.shippingNote = order.step === 5 ? 'Pesanan telah diterima pelanggan' : 'Alokasi batch FEFO tersedia';
         }
 
-        closeOrderDetailModal();
+        saveStoredOrders();
+        renderDetailModalContent(order);
         renderOrdersTable();
     }
 
+    function setOrderStepDirectly(targetStep) {
+        if (selectedOrderIndex < 0 || !ordersData[selectedOrderIndex]) return;
+        const order = ordersData[selectedOrderIndex];
+        const stepObj = DELIVERY_STEPS.find(s => s.step === targetStep);
+        if (!stepObj) return;
+
+        order.step = targetStep;
+        order.shippingStatus = stepObj.statusName;
+        order.shippingNote = targetStep === 5 ? 'Pesanan telah diterima pelanggan' : 'Alokasi batch FEFO tersedia';
+
+        saveStoredOrders();
+        renderDetailModalContent(order);
+        renderOrdersTable();
+    }
+
+    // Modal 2: Batalkan pesanan ini?
+    function openCancelOrderConfirmModal() {
+        if (selectedOrderIndex < 0 || !ordersData[selectedOrderIndex]) return;
+        const order = ordersData[selectedOrderIndex];
+
+        document.getElementById('cancel-order-code-customer').textContent = `${order.code} · ${order.customer}`;
+        document.getElementById('cancel-order-description').textContent =
+            `${order.bottles} botol akan dikembalikan ke kode batch asal. Pesanan dikeluarkan dari pendapatan lunas dan jumlah pesanan aktif.`;
+
+        closeOrderDetailModal();
+
+        const cancelModal = document.getElementById('cancel-order-modal');
+        cancelModal.classList.remove('hidden');
+        cancelModal.classList.add('flex');
+    }
+
+    function closeCancelOrderModal() {
+        const cancelModal = document.getElementById('cancel-order-modal');
+        cancelModal.classList.add('hidden');
+        cancelModal.classList.remove('flex');
+    }
+
+    function backToOrderDetailFromCancel() {
+        closeCancelOrderModal();
+        if (selectedOrderIndex >= 0 && ordersData[selectedOrderIndex]) {
+            openOrderDetailModal(selectedOrderIndex);
+        }
+    }
+
+    function confirmCancelOrder() {
+        if (selectedOrderIndex >= 0 && ordersData[selectedOrderIndex]) {
+            ordersData[selectedOrderIndex].shippingStatus = 'Dibatalkan';
+            ordersData[selectedOrderIndex].shippingNote = 'Stok dikembalikan ke kode batch asal';
+            saveStoredOrders();
+            renderOrdersTable();
+        }
+        closeCancelOrderModal();
+    }
+
     function resetDemoData() {
-        ordersData = buildRealtimeOrders();
+        ordersData = [];
+        localStorage.removeItem('typ_herbal_orders');
+        localStorage.removeItem('typ_herbal_admin_batches');
+        localStorage.removeItem('typ_herbal_admin_products');
+        localStorage.removeItem('typ_herbal_cart');
+        closeOrderDetailModal();
+        closeCancelOrderModal();
         filterOrders('all', 'Semua pesanan');
     }
 </script>

@@ -21,6 +21,8 @@ Route::get('/beranda', [TypCareController::class, 'beranda'])->name('beranda');
 Route::get('/home', [TypCareController::class, 'beranda'])->name('user.home');
 Route::get('/products', [TypCareController::class, 'catalog'])->name('products');
 Route::get('/product', [TypCareController::class, 'catalog'])->name('product');
+Route::get('/orders', [TypCareController::class, 'orders'])->name('orders');
+Route::get('/my-orders', [TypCareController::class, 'myOrders'])->name('my-orders');
 
 // Keranjang (Session), Checkout FEFO, Simulasi Pembayaran, & AI Chatbot SQLite Context
 Route::post('/cart/add', [TypCareController::class, 'addToCart'])->name('cart.add');

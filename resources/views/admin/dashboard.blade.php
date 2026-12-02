@@ -24,7 +24,7 @@
     <!-- 4 KPI Summary Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-5">
         <!-- Card 1: Total pendapatan lunas -->
-        <div class="bg-white rounded-xl border border-[#e6e2d8] p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <a href="{{ route('admin.reports') }}" class="block bg-white hover:bg-[#faf9f5] rounded-xl border border-[#e6e2d8] p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition">
             <div class="flex items-start justify-between gap-2">
                 <span class="text-xs font-medium text-[#6e736b]">Total pendapatan lunas</span>
                 <span class="w-7 h-7 rounded-md bg-[#e8f3ec] text-[#25633d] flex items-center justify-center shrink-0">
@@ -35,12 +35,12 @@
                     </svg>
                 </span>
             </div>
-            <p class="text-[25px] font-bold text-[#18221b] tracking-tight mt-1.5 leading-snug">Rp 495.000</p>
+            <p id="kpi-paid-revenue" class="text-[25px] font-bold text-[#18221b] tracking-tight mt-1.5 leading-snug">Rp 0</p>
             <p class="text-[11px] text-[#8c9188] mt-1.5">Terverifikasi payment gateway</p>
-        </div>
+        </a>
 
         <!-- Card 2: Pesanan masuk aktif -->
-        <div class="bg-white rounded-xl border border-[#e6e2d8] p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <a href="{{ route('admin.orders') }}" class="block bg-white hover:bg-[#faf9f5] rounded-xl border border-[#e6e2d8] p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition">
             <div class="flex items-start justify-between gap-2">
                 <span class="text-xs font-medium text-[#6e736b]">Pesanan masuk aktif</span>
                 <span class="w-7 h-7 rounded-md bg-[#e8f3ec] text-[#25633d] flex items-center justify-center shrink-0">
@@ -51,12 +51,12 @@
                     </svg>
                 </span>
             </div>
-            <p class="text-[25px] font-bold text-[#18221b] tracking-tight mt-1.5 leading-snug">4 Pesanan</p>
+            <p class="text-[25px] font-bold text-[#18221b] tracking-tight mt-1.5 leading-snug"><span id="kpi-active-orders">0</span> Pesanan</p>
             <p class="text-[11px] text-[#8c9188] mt-1.5">Perlu diproses / dalam pengiriman</p>
-        </div>
+        </a>
 
         <!-- Card 3: Stok botol layak jual -->
-        <div class="bg-white rounded-xl border border-[#e6e2d8] p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <button type="button" onclick="filterBatches('sellable')" class="text-left bg-white hover:bg-[#faf9f5] rounded-xl border border-[#e6e2d8] p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition cursor-pointer">
             <div class="flex items-start justify-between gap-2">
                 <span class="text-xs font-medium text-[#6e736b]">Stok botol layak jual</span>
                 <span class="w-7 h-7 rounded-md bg-[#e8f3ec] text-[#25633d] flex items-center justify-center shrink-0">
@@ -67,12 +67,12 @@
                     </svg>
                 </span>
             </div>
-            <p class="text-[25px] font-bold text-[#18221b] tracking-tight mt-1.5 leading-snug"><span id="kpi-sellable-bottles">34</span> Botol</p>
+            <p class="text-[25px] font-bold text-[#18221b] tracking-tight mt-1.5 leading-snug"><span id="kpi-sellable-bottles">0</span> Botol</p>
             <p class="text-[11px] text-[#8c9188] mt-1.5">Lolos filter kedaluwarsa H-3</p>
-        </div>
+        </button>
 
         <!-- Card 4: Peringatan batch -->
-        <div class="bg-white rounded-xl border border-[#e6e2d8] p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <button type="button" onclick="openAttentionBatchModal()" class="text-left bg-white hover:bg-[#faf9f5] rounded-xl border border-[#e6e2d8] p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition cursor-pointer">
             <div class="flex items-start justify-between gap-2">
                 <span class="text-xs font-medium text-[#6e736b]">Peringatan batch</span>
                 <span class="w-7 h-7 rounded-md bg-[#fdf0e5] text-[#c05621] flex items-center justify-center shrink-0">
@@ -83,13 +83,13 @@
                     </svg>
                 </span>
             </div>
-            <p class="text-[25px] font-bold text-[#18221b] tracking-tight mt-1.5 leading-snug"><span id="kpi-alert-batches">2</span> Batch</p>
-            <p id="kpi-alert-detail" class="text-[11px] text-[#8c9188] mt-1.5">1 warning · 1 terkunci H-3</p>
-        </div>
+            <p class="text-[25px] font-bold text-[#18221b] tracking-tight mt-1.5 leading-snug"><span id="kpi-alert-batches">0</span> Batch</p>
+            <p id="kpi-alert-detail" class="text-[11px] text-[#8c9188] mt-1.5">0 warning · 0 terkunci H-3</p>
+        </button>
     </div>
 
     <!-- Warning Callout Banner -->
-    <div class="mt-4 bg-[#fdf3e7] border border-[#f2d2b1] rounded-xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div id="attention-banner-box" class="mt-4 bg-[#fdf3e7] border border-[#f2d2b1] rounded-xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-start sm:items-center gap-3.5">
             <svg class="w-5 h-5 text-[#b45309] shrink-0 mt-0.5 sm:mt-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
@@ -97,13 +97,13 @@
                 <line x1="12" y1="17" x2="12.01" y2="17"></line>
             </svg>
             <div>
-                <h3 id="banner-title" class="text-[13.5px] font-bold text-[#9c4221] leading-snug">2 batch perlu perhatian Anda</h3>
+                <h3 id="banner-title" class="text-[13.5px] font-bold text-[#9c4221] leading-snug">Belum ada peringatan batch</h3>
                 <p id="banner-desc" class="text-xs text-[#7c5e45] mt-0.5">
-                    1 batch terkunci H-3 tidak tampil di katalog. Prioritaskan 1 batch warning (H-6) untuk pesanan berikutnya.
+                    Belum ada batch produksi atau pesanan masuk. Catat produksi harian untuk mulai mengisi antrean stok FEFO.
                 </p>
             </div>
         </div>
-        <button type="button" onclick="filterBatches('locked')" class="bg-white hover:bg-[#faf8f4] text-[#272d28] border border-[#e3d2c1] rounded-lg px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5 self-start sm:self-center shrink-0 transition cursor-pointer shadow-2xs">
+        <button type="button" onclick="openAttentionBatchModal()" class="bg-white hover:bg-[#faf8f4] text-[#272d28] border border-[#e3d2c1] rounded-lg px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5 self-start sm:self-center shrink-0 transition cursor-pointer shadow-2xs">
             <span>Tinjau batch</span>
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -117,8 +117,12 @@
         <!-- Left Column: Catat Produksi Harian -->
         <div class="lg:col-span-4 bg-white rounded-xl border border-[#e6e2d8] p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between">
             <div>
-                <h3 class="text-[16px] font-bold text-[#18221b]">Catat produksi harian</h3>
-                <p class="text-xs text-[#7a7f76] mt-0.5">Tambahkan batch baru ke stok.</p>
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <h3 class="text-[16px] font-bold text-[#18221b]">Catat produksi harian</h3>
+                        <p class="text-xs text-[#7a7f76] mt-0.5">Tambahkan batch baru ke stok.</p>
+                    </div>
+                </div>
 
                 <form id="production-form" onsubmit="handleAddBatch(event)" class="mt-4 space-y-3.5">
                     <!-- Varian Produk -->
@@ -126,10 +130,12 @@
                         <label for="product-variant" class="block text-xs font-semibold text-[#4a4f47] mb-1.5">Varian produk</label>
                         <div class="relative">
                             <select id="product-variant" onchange="updateBatchCodePreview()" class="w-full appearance-none bg-white border border-[#dedad0] rounded-lg px-3.5 py-2.5 pr-9 text-[13px] text-[#18221b] font-medium focus:outline-none focus:border-[#1f4b31]">
-                                <option value="Kunyit Asam" data-prefix="KA" selected>Kunyit Asam · 250 ml</option>
-                                <option value="Beras Kencur" data-prefix="BK">Beras Kencur · 250 ml</option>
-                                <option value="Jahe Merah" data-prefix="JM">Jahe Merah · 250 ml</option>
-                                <option value="Temulawak" data-prefix="TW">Temulawak · 250 ml</option>
+                                <option value="Kunyit Asam Royal" data-prefix="KA" selected>Kunyit Asam Royal · 250 ml</option>
+                                <option value="Beras Kencur Creamy" data-prefix="BK">Beras Kencur Creamy · 250 ml</option>
+                                <option value="Temulawak Honey" data-prefix="TW">Temulawak Honey · 500 ml</option>
+                                <option value="Kunyit Asam Sirih" data-prefix="KS">Kunyit Asam Sirih · 250 ml</option>
+                                <option value="Jeruk Nipis Gula Batu" data-prefix="JN">Jeruk Nipis Gula Batu · 250 ml</option>
+                                <option value="Kunyit Asam Sirih Pinang Manjakani" data-prefix="KP">Kunyit Asam Sirih Pinang Manjakani · 250 ml</option>
                             </select>
                             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#6e736b]">
                                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -147,7 +153,8 @@
                             id="batch-code"
                             value="BATCH-KA-20261112-01"
                             readonly
-                            class="w-full font-mono-code text-xs bg-[#faf9f5] border border-[#e6e2d8] rounded-lg px-3.5 py-2.5 text-[#3b4039] focus:outline-none"
+                            onclick="openFillBatchProductionModal()"
+                            class="w-full font-mono-code text-xs bg-[#faf9f5] border border-[#e6e2d8] rounded-lg px-3.5 py-2.5 text-[#3b4039] focus:outline-none cursor-pointer"
                         >
                     </div>
 
@@ -179,7 +186,7 @@
                                 <input
                                     type="text"
                                     id="exp-date"
-                                    value="{{ now()->timezone('Asia/Jakarta')->addDays(14)->format('d/m/Y') }}"
+                                    value="{{ now()->timezone('Asia/Jakarta')->addDays(16)->format('d/m/Y') }}"
                                     placeholder="DD/MM/YYYY"
                                     oninput="validateRealtimeDates()"
                                     class="w-full bg-white border border-[#dedad0] rounded-lg pl-3 pr-8 py-2 text-[13px] text-[#18221b] focus:outline-none focus:border-[#1f4b31]"
@@ -195,16 +202,21 @@
                     </div>
                     <p id="date-validation-msg" class="hidden text-[11px] font-medium text-[#c53030]"></p>
 
-                    <!-- Jumlah Produksi -->
+                    <!-- Jumlah Produksi (Clicking opens "Isi batch produksi" modal if 0, or allows direct input) -->
                     <div>
-                        <label for="prod-qty" class="block text-xs font-semibold text-[#4a4f47] mb-1.5">Jumlah produksi</label>
-                        <div class="flex items-center bg-white border border-[#dedad0] rounded-lg px-3.5 py-2 focus-within:border-[#1f4b31]">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="prod-qty" class="block text-xs font-semibold text-[#4a4f47]">Jumlah produksi</label>
+                            <button type="button" onclick="openFillBatchProductionModal()" class="text-[11px] font-semibold text-[#1e5631] hover:underline cursor-pointer">
+                                Isi contoh batch
+                            </button>
+                        </div>
+                        <div onclick="openFillBatchProductionModal()" class="flex items-center bg-white border border-[#dedad0] rounded-lg px-3.5 py-2 focus-within:border-[#1f4b31] cursor-pointer">
                             <input
                                 type="number"
                                 id="prod-qty"
                                 value="0"
                                 min="0"
-                                class="w-full text-[13px] text-[#18221b] font-medium focus:outline-none"
+                                class="w-full text-[13px] text-[#18221b] font-medium focus:outline-none cursor-pointer"
                             >
                             <span class="text-xs text-[#8c9188] ml-2 select-none">botol</span>
                         </div>
@@ -234,7 +246,7 @@
         </div>
 
         <!-- Right Column: Antrean Stok FEFO -->
-        <div class="lg:col-span-8 bg-white rounded-xl border border-[#e6e2d8] p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+        <div id="fefo-queue-card" class="lg:col-span-8 bg-white rounded-xl border border-[#e6e2d8] p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between">
             <div>
                 <!-- Header Row -->
                 <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -242,7 +254,11 @@
                         <h3 class="text-[16px] font-bold text-[#18221b]">Antrean stok FEFO</h3>
                         <p class="text-xs text-[#7a7f76] mt-0.5">Batch terdekat kedaluwarsa keluar lebih dulu.</p>
                     </div>
-                    <div class="border border-[#e6e2d8] bg-[#faf9f5] text-[#3b4039] text-xs font-medium px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 self-start shrink-0">
+                    <button
+                        type="button"
+                        onclick="openFefoOrderModal()"
+                        class="border border-[#e6e2d8] bg-[#faf9f5] hover:bg-[#f0eee8] text-[#3b4039] text-xs font-medium px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 self-start shrink-0 transition cursor-pointer"
+                    >
                         <svg class="w-3.5 h-3.5 text-[#5a6057]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="m3 16 4 4 4-4"></path>
                             <path d="M7 20V4"></path>
@@ -251,7 +267,7 @@
                             <path d="M11 12h4"></path>
                         </svg>
                         <span>Kedaluwarsa terdekat</span>
-                    </div>
+                    </button>
                 </div>
 
                 <!-- Filter Tabs -->
@@ -285,81 +301,7 @@
                             </tr>
                         </thead>
                         <tbody id="fefo-table-body" class="divide-y divide-[#ece8df] text-xs">
-                            <!-- Row 1: Locked H-3 -->
-                            <tr class="hover:bg-[#faf9f5]/60 transition" data-status="locked">
-                                <td class="py-3.5 pl-3 pr-2 text-[#9a9e96] font-medium">&mdash;</td>
-                                <td class="py-3.5 px-3">
-                                    <div class="font-bold text-[13.5px] text-[#18221b]">Kunyit Asam</div>
-                                    <div class="font-mono-code text-[11px] text-[#8c9188] mt-0.5">BATCH-KA-20261107-01</div>
-                                </td>
-                                <td class="py-3.5 px-3 text-[#6e736b]">07 Nov 26</td>
-                                <td class="py-3.5 px-3 font-semibold text-[#18221b]">14 Nov 26</td>
-                                <td class="py-3.5 px-3 font-bold text-[#c53030]">2 hari</td>
-                                <td class="py-3.5 px-3 font-bold text-[13.5px] text-[#18221b]">6</td>
-                                <td class="py-3.5 pl-3 pr-3">
-                                    <span class="inline-block bg-[#fde8e8] text-[#b91c1c] text-[11px] font-semibold px-2.5 py-0.5 rounded-md">
-                                        Terkunci otomatis H-3
-                                    </span>
-                                    <div class="text-[11px] text-[#8c9188] mt-1">Tidak masuk stok katalog</div>
-                                </td>
-                            </tr>
-
-                            <!-- Row 2: Priority #1 Warning H-6 -->
-                            <tr class="bg-[#fffcf5] hover:bg-[#fef9ec] transition" data-status="sellable">
-                                <td class="py-3.5 pl-3 pr-2 font-bold text-[#18221b]">#1</td>
-                                <td class="py-3.5 px-3">
-                                    <div class="font-bold text-[13.5px] text-[#18221b]">Beras Kencur</div>
-                                    <div class="font-mono-code text-[11px] text-[#8c9188] mt-0.5">BATCH-BK-20261111-01</div>
-                                </td>
-                                <td class="py-3.5 px-3 text-[#6e736b]">11 Nov 26</td>
-                                <td class="py-3.5 px-3 font-semibold text-[#18221b]">18 Nov 26</td>
-                                <td class="py-3.5 px-3 font-bold text-[#b45309]">6 hari</td>
-                                <td class="py-3.5 px-3 font-bold text-[13.5px] text-[#18221b]">8</td>
-                                <td class="py-3.5 pl-3 pr-3">
-                                    <span class="inline-block bg-[#fef3c7] text-[#b45309] text-[11px] font-semibold px-2.5 py-0.5 rounded-md">
-                                        Warning H-6
-                                    </span>
-                                    <div class="text-[11px] font-bold text-[#18221b] mt-1">Prioritas keluar #1 (FEFO)</div>
-                                </td>
-                            </tr>
-
-                            <!-- Row 3: Priority #2 Layak Jual -->
-                            <tr class="hover:bg-[#faf9f5]/60 transition" data-status="sellable">
-                                <td class="py-3.5 pl-3 pr-2 font-medium text-[#6e736b]">#2</td>
-                                <td class="py-3.5 px-3">
-                                    <div class="font-bold text-[13.5px] text-[#18221b]">Kunyit Asam</div>
-                                    <div class="font-mono-code text-[11px] text-[#8c9188] mt-0.5">BATCH-KA-20261112-02</div>
-                                </td>
-                                <td class="py-3.5 px-3 text-[#6e736b]">12 Nov 26</td>
-                                <td class="py-3.5 px-3 font-semibold text-[#18221b]">23 Nov 26</td>
-                                <td class="py-3.5 px-3 font-medium text-[#4a4f47]">11 hari</td>
-                                <td class="py-3.5 px-3 font-bold text-[13.5px] text-[#18221b]">10</td>
-                                <td class="py-3.5 pl-3 pr-3">
-                                    <span class="inline-block bg-[#e6f4ea] text-[#1e6f3d] text-[11px] font-semibold px-2.5 py-0.5 rounded-md">
-                                        Layak jual
-                                    </span>
-                                    <div class="text-[11px] text-[#8c9188] mt-1">Antrean FEFO #2</div>
-                                </td>
-                            </tr>
-
-                            <!-- Row 4: Priority #3 Layak Jual -->
-                            <tr class="hover:bg-[#faf9f5]/60 transition" data-status="sellable">
-                                <td class="py-3.5 pl-3 pr-2 font-medium text-[#6e736b]">#3</td>
-                                <td class="py-3.5 px-3">
-                                    <div class="font-bold text-[13.5px] text-[#18221b]">Jahe Merah</div>
-                                    <div class="font-mono-code text-[11px] text-[#8c9188] mt-0.5">BATCH-JM-20261112-01</div>
-                                </td>
-                                <td class="py-3.5 px-3 text-[#6e736b]">12 Nov 26</td>
-                                <td class="py-3.5 px-3 font-semibold text-[#18221b]">26 Nov 26</td>
-                                <td class="py-3.5 px-3 font-medium text-[#4a4f47]">14 hari</td>
-                                <td class="py-3.5 px-3 font-bold text-[13.5px] text-[#18221b]">16</td>
-                                <td class="py-3.5 pl-3 pr-3">
-                                    <span class="inline-block bg-[#e6f4ea] text-[#1e6f3d] text-[11px] font-semibold px-2.5 py-0.5 rounded-md">
-                                        Layak jual
-                                    </span>
-                                    <div class="text-[11px] text-[#8c9188] mt-1">Antrean FEFO #3</div>
-                                </td>
-                            </tr>
+                            <!-- Rendered by JS -->
                         </tbody>
                     </table>
                 </div>
@@ -381,11 +323,227 @@
             </div>
         </div>
     </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 1: Urutan stok FEFO (media_1795780591662_29c3b522.png)        -->
+    <!-- =================================================================== -->
+    <div id="fefo-order-modal" onclick="if(event.target === this) closeFefoOrderModal()" class="fixed inset-0 z-50 bg-black/45 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-[#e3ece5] w-full max-w-[540px] p-7 sm:p-8 shadow-2xl">
+            <h3 class="text-[24px] sm:text-[26px] font-bold text-[#143d23] tracking-tight leading-snug">
+                Urutan stok FEFO
+            </h3>
+            <p class="text-[15px] text-[#5e645d] mt-3 leading-relaxed">
+                Batch diurutkan dari tanggal kedaluwarsa terdekat. Urutan ini dijaga agar pengeluaran stok mengikuti First Expired, First Out.
+            </p>
+
+            <div class="mt-6 bg-[#eaf0eb] rounded-xl px-5 py-4 text-[15px] font-bold text-[#143d23] flex items-center gap-2.5">
+                <span>&#10003;</span>
+                <span>Kedaluwarsa terdekat · aktif</span>
+            </div>
+
+            <button
+                type="button"
+                onclick="closeFefoOrderModal()"
+                class="mt-3.5 w-full bg-[#eaf0eb] hover:bg-[#dce6de] text-[#1d4d2e] font-bold text-[15px] px-5 py-3.5 rounded-xl text-left transition cursor-pointer"
+            >
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 2: Isi batch produksi (media_1795781712105_e8b2a5b6.png)      -->
+    <!-- =================================================================== -->
+    <div id="fill-batch-modal" onclick="if(event.target === this) closeFillBatchProductionModal()" class="fixed inset-0 z-50 bg-black/45 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-[#e3ece5] w-full max-w-[540px] p-7 sm:p-8 shadow-2xl">
+            <div class="flex items-start justify-between gap-4">
+                <h3 class="text-[25px] sm:text-[27px] font-bold text-[#143d23] tracking-tight leading-snug">
+                    Isi batch produksi
+                </h3>
+                <button
+                    type="button"
+                    onclick="closeFillBatchProductionModal()"
+                    class="bg-[#eaf0eb] hover:bg-[#dce6de] text-[#1d4d2e] font-bold text-[14px] px-5 py-2.5 rounded-xl transition cursor-pointer shrink-0"
+                >
+                    Tutup
+                </button>
+            </div>
+
+            <p class="text-[15px] text-[#5e645d] mt-3 leading-relaxed">
+                Pilih jumlah contoh untuk mencoba penambahan stok.
+            </p>
+
+            <div class="mt-5 bg-[#f1f4f1] rounded-2xl p-5">
+                <h4 id="fill-batch-product-title" class="text-[18px] font-bold text-[#143d23]">Kunyit Asam · 250 ml</h4>
+                <p id="fill-batch-code-text" class="text-[14px] text-[#5e645d] mt-1">BATCH-KA-20261112-01</p>
+
+                <p id="fill-batch-prod-date" class="text-[15px] text-[#18221b] mt-3.5">Produksi: 12 Nov 2026</p>
+                <p id="fill-batch-exp-date" class="text-[15px] text-[#18221b] mt-1.5">Kedaluwarsa: 28 Nov 2026 · sisa 16 hari</p>
+
+                <p class="text-[13.5px] font-medium text-[#1e5631] mt-3">
+                    Layak jual · otomatis masuk antrean FEFO
+                </p>
+            </div>
+
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <button
+                    type="button"
+                    onclick="selectSampleBatchQty(20)"
+                    class="bg-[#eaf0eb] hover:bg-[#dce6de] text-[#1d4d2e] font-bold text-[15px] px-5 py-3.5 rounded-xl text-left transition cursor-pointer"
+                >
+                    Pilih 20 botol
+                </button>
+                <button
+                    type="button"
+                    onclick="selectSampleBatchQty(40)"
+                    class="bg-[#eaf0eb] hover:bg-[#dce6de] text-[#1d4d2e] font-bold text-[15px] px-5 py-3.5 rounded-xl text-left transition cursor-pointer"
+                >
+                    Pilih 40 botol
+                </button>
+            </div>
+
+            <div class="mt-5 space-y-1.5 text-[13.5px] text-[#5e645d]">
+                <p>Kode unik dan tanggal memakai skenario demo yang sama.</p>
+                <p>Klik Simpan batch di dashboard untuk menambah stok.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 3: Batch berhasil disimpan (media_1795780593188_6af65dde.png) -->
+    <!-- =================================================================== -->
+    <div id="batch-saved-modal" onclick="if(event.target === this) closeBatchSavedModal()" class="fixed inset-0 z-50 bg-black/45 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-[#e3ece5] w-full max-w-[540px] p-7 sm:p-8 shadow-2xl">
+            <div class="flex items-start justify-between gap-4">
+                <h3 class="text-[24px] sm:text-[26px] font-bold text-[#143d23] tracking-tight leading-snug">
+                    Batch berhasil disimpan
+                </h3>
+                <button
+                    type="button"
+                    onclick="closeBatchSavedModal()"
+                    class="bg-[#eaf0eb] hover:bg-[#dce6de] text-[#1d4d2e] font-bold text-[14px] px-5 py-2.5 rounded-xl transition cursor-pointer shrink-0"
+                >
+                    Tutup
+                </button>
+            </div>
+
+            <p class="text-[15px] text-[#5e645d] mt-3 leading-relaxed">
+                Stok layak jual sudah bertambah sesuai jumlah produksi.
+            </p>
+
+            <div class="mt-5 bg-[#f1f4f1] rounded-2xl p-5">
+                <p class="text-[14px] text-[#687069]">Jumlah produksi</p>
+                <div class="mt-2 flex items-baseline gap-6">
+                    <span id="saved-batch-qty" class="text-[24px] font-bold text-[#143d23] leading-none">0</span>
+                    <span id="saved-batch-code-label" class="text-[15px] text-[#5e645d]">botol · batch KA-20261112-01</span>
+                </div>
+            </div>
+
+            <button
+                type="button"
+                onclick="closeBatchSavedModal()"
+                class="mt-6 w-full bg-[#dc7653] hover:bg-[#c96543] text-[#1c1917] font-bold text-[15px] px-5 py-3.5 rounded-xl text-left transition cursor-pointer"
+            >
+                Kembali ke dashboard
+            </button>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 3B: Batch belum dapat disimpan (media_1795805339194_a4f8d604) -->
+    <!-- =================================================================== -->
+    <div id="batch-cannot-save-modal" onclick="if(event.target === this) closeBatchCannotSaveModal()" class="fixed inset-0 z-50 bg-black/45 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-[#e3ece5] w-full max-w-[540px] p-7 sm:p-8 shadow-2xl">
+            <div class="flex items-start justify-between gap-4">
+                <h3 class="text-[25px] sm:text-[27px] font-bold text-[#143d23] tracking-tight leading-snug">
+                    Batch belum dapat disimpan
+                </h3>
+                <button
+                    type="button"
+                    onclick="closeBatchCannotSaveModal()"
+                    class="bg-[#eaf0eb] hover:bg-[#dce6de] text-[#1d4d2e] font-bold text-[14px] px-5 py-2.5 rounded-xl transition cursor-pointer shrink-0"
+                >
+                    Tutup
+                </button>
+            </div>
+
+            <p class="text-[15px] text-[#5e645d] mt-3 leading-relaxed">
+                Jumlah produksi harus lebih dari 0. Kode batch demo hanya bisa disimpan satu kali; gunakan Reset data demo untuk mengulang setelah berhasil.
+            </p>
+
+            <button
+                type="button"
+                onclick="handleCompleteBatchFromCannotSave()"
+                class="mt-6 w-full bg-[#dc7653] hover:bg-[#c96543] text-[#1c1917] font-bold text-[15px] px-5 py-3.5 rounded-xl text-left transition cursor-pointer"
+            >
+                Lengkapi isian batch
+            </button>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 4: Batch yang perlu perhatian (media_1795780593200_952e04f3)  -->
+    <!-- =================================================================== -->
+    <div id="attention-batch-modal" onclick="if(event.target === this) closeAttentionBatchModal()" class="fixed inset-0 z-50 bg-black/45 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-[#e3ece5] w-full max-w-[580px] p-7 sm:p-8 shadow-2xl">
+            <div class="flex items-start justify-between gap-4">
+                <h3 class="text-[24px] sm:text-[26px] font-bold text-[#143d23] tracking-tight leading-snug">
+                    Batch yang perlu perhatian
+                </h3>
+                <button
+                    type="button"
+                    onclick="closeAttentionBatchModal()"
+                    class="bg-[#eaf0eb] hover:bg-[#dce6de] text-[#1d4d2e] font-bold text-[14px] px-5 py-2.5 rounded-xl transition cursor-pointer shrink-0"
+                >
+                    Tutup
+                </button>
+            </div>
+
+            <p id="attention-modal-subtitle" class="text-[15px] text-[#5e645d] mt-3 leading-relaxed">
+                Data demo per 12 November 2026 · penguncian mengikuti aturan H-3.
+            </p>
+
+            <!-- Locked Batch Alert Box -->
+            <div class="mt-5 bg-[#fdf0f0] rounded-2xl p-5">
+                <h4 id="attention-locked-title" class="text-[17px] font-bold text-[#a82323]">
+                    Terkunci H-3 · Kunyit Asam
+                </h4>
+                <p id="attention-locked-meta" class="text-[14px] text-[#7a3e3e] mt-1.5">
+                    BATCH-KA-20261107-01 · 6 botol · kedaluwarsa 14 Nov
+                </p>
+                <p id="attention-locked-desc" class="text-[14px] text-[#7a3e3e] mt-1.5">
+                    Sisa 2 hari. Tidak dapat dipesan dan harus dipisahkan dari stok jual.
+                </p>
+            </div>
+
+            <!-- Warning Batch Alert Box -->
+            <div class="mt-3.5 bg-[#fdf6e7] rounded-2xl p-5">
+                <h4 id="attention-warning-title" class="text-[17px] font-bold text-[#8c4b14]">
+                    Warning H-6 · Beras Kencur
+                </h4>
+                <p id="attention-warning-meta" class="text-[14px] text-[#78512a] mt-1.5">
+                    BATCH-BK-20261111-01 · kedaluwarsa 18 Nov
+                </p>
+                <p id="attention-warning-desc" class="text-[14px] text-[#78512a] mt-1.5">
+                    Masih layak jual. Prioritas keluar #1 (FEFO) saat checkout.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                onclick="showAttentionBatchesInTable()"
+                class="mt-6 w-full bg-[#dc7653] hover:bg-[#c96543] text-[#1c1917] font-bold text-[15px] px-5 py-3.5 rounded-xl text-left transition cursor-pointer"
+            >
+                Tampilkan batch perhatian
+            </button>
+        </div>
+    </div>
 @endsection
 
 @push('scripts')
 <script>
     const MONTHS_SHORT_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const MONTHS_LONG_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
     function addDaysToDate(baseDate, days) {
         const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
@@ -398,6 +556,19 @@
         const m = MONTHS_SHORT_ID[dateObj.getMonth()] || 'Nov';
         const y = String(dateObj.getFullYear()).slice(-2);
         return `${d} ${m} ${y}`;
+    }
+
+    function formatMedDate(dateObj) {
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        const m = MONTHS_SHORT_ID[dateObj.getMonth()] || 'Nov';
+        const y = dateObj.getFullYear();
+        return `${d} ${m} ${y}`;
+    }
+
+    function formatDayMonth(dateObj) {
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        const m = MONTHS_SHORT_ID[dateObj.getMonth()] || 'Nov';
+        return `${d} ${m}`;
     }
 
     function formatSlashDate(dateObj) {
@@ -414,50 +585,40 @@
         return `${y}${m}${d}`;
     }
 
-    function buildRealtimeInitialBatches() {
-        const today = new Date();
-        const ymdToday = formatCompactYmd(today);
-        const ymdMinus1 = formatCompactYmd(addDaysToDate(today, -1));
-        const ymdMinus5 = formatCompactYmd(addDaysToDate(today, -5));
-
-        return [
-            {
-                product: 'Kunyit Asam',
-                code: `BATCH-KA-${ymdMinus5}-01`,
-                prodDateDisplay: formatShortDate(addDaysToDate(today, -5)),
-                expDateDisplay: formatShortDate(addDaysToDate(today, 2)),
-                daysLeft: 2,
-                stock: 6
-            },
-            {
-                product: 'Beras Kencur',
-                code: `BATCH-BK-${ymdMinus1}-01`,
-                prodDateDisplay: formatShortDate(addDaysToDate(today, -1)),
-                expDateDisplay: formatShortDate(addDaysToDate(today, 6)),
-                daysLeft: 6,
-                stock: 8
-            },
-            {
-                product: 'Kunyit Asam',
-                code: `BATCH-KA-${ymdToday}-02`,
-                prodDateDisplay: formatShortDate(today),
-                expDateDisplay: formatShortDate(addDaysToDate(today, 11)),
-                daysLeft: 11,
-                stock: 10
-            },
-            {
-                product: 'Jahe Merah',
-                code: `BATCH-JM-${ymdToday}-01`,
-                prodDateDisplay: formatShortDate(today),
-                expDateDisplay: formatShortDate(addDaysToDate(today, 14)),
-                daysLeft: 14,
-                stock: 16
-            }
-        ];
+    function loadStoredBatches() {
+        try {
+            return JSON.parse(localStorage.getItem('typ_herbal_admin_batches') || '[]');
+        } catch (e) {
+            return [];
+        }
     }
 
-    let batches = buildRealtimeInitialBatches();
+    function saveStoredBatches(list) {
+        localStorage.setItem('typ_herbal_admin_batches', JSON.stringify(list));
+    }
+
+    function refreshOrderKpisOnDashboard() {
+        let orders = [];
+        try {
+            orders = JSON.parse(localStorage.getItem('typ_herbal_orders') || '[]');
+        } catch (e) {
+            orders = [];
+        }
+
+        const validOrders = orders.filter(o => o.shippingStatus !== 'Dibatalkan');
+        const activeOrders = orders.filter(o => o.shippingStatus !== 'Dibatalkan' && o.shippingStatus !== 'Selesai');
+        const paidRevenue = validOrders.reduce((sum, o) => sum + Number(o.grandTotal || o.subtotal || 0), 0);
+
+        const revEl = document.getElementById('kpi-paid-revenue');
+        if (revEl) revEl.textContent = 'Rp ' + paidRevenue.toLocaleString('id-ID');
+
+        const activeEl = document.getElementById('kpi-active-orders');
+        if (activeEl) activeEl.textContent = String(activeOrders.length);
+    }
+
+    let batches = loadStoredBatches();
     let currentFilter = 'all';
+    let demoBatchSaved = false;
 
     function toggleMobileSidebar() {
         const sidebar = document.getElementById('admin-sidebar');
@@ -466,7 +627,6 @@
         backdrop.classList.toggle('hidden');
     }
 
-    // Validasi ketat tanggal, bulan (1-12), dan tahun (termasuk kabisat) secara real-time
     function parseSlashDate(dateStr) {
         if (!dateStr) return null;
         const parts = dateStr.trim().split('/');
@@ -480,7 +640,6 @@
         if (year < 2020 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 31) return null;
 
         const dateObj = new Date(year, month - 1, day);
-        // Pastikan tanggal tidak melompat bulan (misal 31/02 atau 31/11 tidak valid)
         if (
             dateObj.getFullYear() !== year ||
             dateObj.getMonth() !== month - 1 ||
@@ -497,9 +656,7 @@
         const prefix = selectedOption.getAttribute('data-prefix') || 'KA';
         const prodDateObj = parseSlashDate(document.getElementById('prod-date')?.value) || new Date();
         const ymd = formatCompactYmd(prodDateObj);
-        const existingForPrefix = batches.filter(b => b.code.includes(`BATCH-${prefix}-${ymd}`)).length;
-        const seq = String(existingForPrefix + 1).padStart(2, '0');
-        document.getElementById('batch-code').value = `BATCH-${prefix}-${ymd}-${seq}`;
+        document.getElementById('batch-code').value = `BATCH-${prefix}-${ymd}-01`;
     }
 
     function validateRealtimeDates() {
@@ -543,6 +700,7 @@
         const tabIds = ['all', 'sellable', 'locked'];
         tabIds.forEach(id => {
             const btn = document.getElementById(`tab-${id}`);
+            if (!btn) return;
             if (id === filter) {
                 btn.className = 'bg-[#e6f0e9] text-[#1d5131] font-semibold text-xs px-3 py-1.5 rounded-lg inline-flex items-center gap-2 transition cursor-pointer';
             } else {
@@ -553,7 +711,6 @@
     }
 
     function renderBatches() {
-        // Sort by FEFO (shortest daysLeft first)
         batches.sort((a, b) => a.daysLeft - b.daysLeft);
 
         let fefoQueueIndex = 0;
@@ -581,6 +738,7 @@
 
             if (currentFilter === 'sellable' && isLocked) return;
             if (currentFilter === 'locked' && !isLocked) return;
+            if (currentFilter === 'attention' && !isLocked && !isWarning) return;
 
             const isFirstPriority = !isLocked && fefoQueueIndex === 1;
             const rowBgClass = isFirstPriority
@@ -632,9 +790,10 @@
             `);
         });
 
-        document.getElementById('fefo-table-body').innerHTML = rowsHtml.join('');
+        document.getElementById('fefo-table-body').innerHTML = rowsHtml.length
+            ? rowsHtml.join('')
+            : `<tr><td colspan="7" class="py-8 text-center text-xs text-[#8c9188]">Belum ada batch produksi tercatat. Catat produksi harian untuk menambah stok.</td></tr>`;
 
-        // Update counts & KPIs
         document.getElementById('count-all').textContent = batches.length;
         document.getElementById('count-sellable').textContent = sellableCount;
         document.getElementById('count-locked').textContent = lockedCount;
@@ -643,9 +802,156 @@
         document.getElementById('kpi-alert-batches').textContent = warningCount + lockedCount;
         document.getElementById('kpi-alert-detail').textContent = `${warningCount} warning · ${lockedCount} terkunci H-3`;
 
+        const totalAlerts = warningCount + lockedCount;
+        const bannerTitleEl = document.getElementById('banner-title');
+        const bannerDescEl = document.getElementById('banner-desc');
+        if (bannerTitleEl && bannerDescEl) {
+            if (totalAlerts === 0) {
+                bannerTitleEl.textContent = 'Belum ada peringatan batch';
+                bannerDescEl.textContent = batches.length === 0
+                    ? 'Belum ada batch produksi atau pesanan masuk. Catat produksi harian untuk mulai mengisi antrean stok FEFO.'
+                    : 'Seluruh batch produksi saat ini berstatus layak jual (> H-7).';
+            } else {
+                bannerTitleEl.textContent = `${totalAlerts} batch perlu perhatian Anda`;
+                bannerDescEl.textContent = `${lockedCount} batch terkunci H-3 tidak tampil di katalog. Prioritaskan ${warningCount} batch warning untuk pesanan berikutnya.`;
+            }
+        }
+
         document.getElementById('footer-sellable-text').textContent = `${sellableBottles} botol layak jual`;
         document.getElementById('footer-locked-text').textContent = `${lockedBottles} botol terkunci dikecualikan dari katalog`;
         document.getElementById('footer-batch-count').textContent = `${batches.length} batch`;
+        refreshOrderKpisOnDashboard();
+    }
+
+    // Modal 1: Urutan stok FEFO
+    function openFefoOrderModal() {
+        const modal = document.getElementById('fefo-order-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeFefoOrderModal() {
+        const modal = document.getElementById('fefo-order-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    // Modal 2: Isi batch produksi (media_1795781712105_e8b2a5b6.png)
+    function openFillBatchProductionModal() {
+        const select = document.getElementById('product-variant');
+        const product = select.value || 'Kunyit Asam';
+        const code = document.getElementById('batch-code').value || 'BATCH-KA-20261112-01';
+        const prodObj = parseSlashDate(document.getElementById('prod-date').value) || new Date();
+        const expObj = parseSlashDate(document.getElementById('exp-date').value) || addDaysToDate(prodObj, 16);
+        const diffDays = Math.max(0, Math.round((expObj - prodObj) / (1000 * 60 * 60 * 24)));
+
+        document.getElementById('fill-batch-product-title').textContent = `${product} · 250 ml`;
+        document.getElementById('fill-batch-code-text').textContent = code;
+        document.getElementById('fill-batch-prod-date').textContent = `Produksi: ${formatMedDate(prodObj)}`;
+        document.getElementById('fill-batch-exp-date').textContent = `Kedaluwarsa: ${formatMedDate(expObj)} · sisa ${diffDays} hari`;
+
+        const modal = document.getElementById('fill-batch-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeFillBatchProductionModal() {
+        const modal = document.getElementById('fill-batch-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    function selectSampleBatchQty(qty) {
+        document.getElementById('prod-qty').value = String(qty);
+        closeFillBatchProductionModal();
+    }
+
+    // Modal 3: Batch berhasil disimpan
+    function openBatchSavedModal(qty, fullBatchCode) {
+        const shortBatch = fullBatchCode.replace(/^BATCH-/, '');
+        document.getElementById('saved-batch-qty').textContent = String(qty);
+        document.getElementById('saved-batch-code-label').textContent = `botol · batch ${shortBatch}`;
+
+        const modal = document.getElementById('batch-saved-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeBatchSavedModal() {
+        const modal = document.getElementById('batch-saved-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    // Modal 3B: Batch belum dapat disimpan
+    function openBatchCannotSaveModal() {
+        const modal = document.getElementById('batch-cannot-save-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeBatchCannotSaveModal() {
+        const modal = document.getElementById('batch-cannot-save-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    function handleCompleteBatchFromCannotSave() {
+        closeBatchCannotSaveModal();
+        if (!demoBatchSaved) {
+            openFillBatchProductionModal();
+        }
+    }
+
+    // Modal 4: Batch yang perlu perhatian
+    function openAttentionBatchModal() {
+        const today = new Date();
+        const dateLongStr = `${String(today.getDate()).padStart(2, '0')} ${MONTHS_LONG_ID[today.getMonth()]} ${today.getFullYear()}`;
+        document.getElementById('attention-modal-subtitle').textContent =
+            `Data demo per ${dateLongStr} · penguncian mengikuti aturan H-3.`;
+
+        const lockedBatch = batches.find(b => b.daysLeft <= 3);
+        const warningBatch = batches.find(b => b.daysLeft > 3 && b.daysLeft <= 7);
+
+        if (lockedBatch) {
+            document.getElementById('attention-locked-title').textContent = `Terkunci H-3 · ${lockedBatch.product}`;
+            document.getElementById('attention-locked-meta').textContent =
+                `${lockedBatch.code} · ${lockedBatch.stock} botol · kedaluwarsa ${lockedBatch.expDayMonth || lockedBatch.expDateDisplay}`;
+            document.getElementById('attention-locked-desc').textContent =
+                `Sisa ${lockedBatch.daysLeft} hari. Tidak dapat dipesan dan harus dipisahkan dari stok jual.`;
+        } else {
+            document.getElementById('attention-locked-title').textContent = '0 batch terkunci H-3';
+            document.getElementById('attention-locked-meta').textContent = 'Belum ada batch yang memasuki batas penguncian H-3.';
+            document.getElementById('attention-locked-desc').textContent = 'Batch yang tersisa <= 3 hari otomatis tampil di sini.';
+        }
+
+        if (warningBatch) {
+            document.getElementById('attention-warning-title').textContent = `Warning H-${warningBatch.daysLeft} · ${warningBatch.product}`;
+            document.getElementById('attention-warning-meta').textContent =
+                `${warningBatch.code} · kedaluwarsa ${warningBatch.expDayMonth || warningBatch.expDateDisplay}`;
+            document.getElementById('attention-warning-desc').textContent =
+                `Masih layak jual. Prioritas keluar #1 (FEFO) saat checkout.`;
+        } else {
+            document.getElementById('attention-warning-title').textContent = '0 batch warning';
+            document.getElementById('attention-warning-meta').textContent = 'Belum ada batch dengan peringatan H-6.';
+            document.getElementById('attention-warning-desc').textContent = 'Batch prioritas FEFO akan otomatis ditandai di sini.';
+        }
+
+        const modal = document.getElementById('attention-batch-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeAttentionBatchModal() {
+        const modal = document.getElementById('attention-batch-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    function showAttentionBatchesInTable() {
+        closeAttentionBatchModal();
+        filterBatches('attention');
+        document.getElementById('fefo-queue-card')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function handleAddBatch(event) {
@@ -660,30 +966,33 @@
         const prodDateStr = document.getElementById('prod-date').value;
         const expDateStr = document.getElementById('exp-date').value;
         const qtyInput = document.getElementById('prod-qty');
-        const qty = parseInt(qtyInput.value, 10) || 0;
+        const qty = Math.max(0, parseInt(qtyInput.value, 10) || 0);
 
-        if (qty <= 0) {
-            qtyInput.focus();
+        // Validasi: Jumlah produksi harus > 0 dan kode batch demo hanya bisa disimpan 1 kali
+        if (qty <= 0 || demoBatchSaved || batches.some(b => b.code === code)) {
+            openBatchCannotSaveModal();
             return;
         }
 
-        // Hitung sisa hari secara real-time terhadap tanggal hari ini
         const now = new Date();
         const refDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const prodDateObj = parseSlashDate(prodDateStr) || refDate;
-        const expDateObj = parseSlashDate(expDateStr) || addDaysToDate(refDate, 14);
+        const expDateObj = parseSlashDate(expDateStr) || addDaysToDate(refDate, 16);
         const diffDays = Math.max(0, Math.round((expDateObj - refDate) / (1000 * 60 * 60 * 24)));
+
+        demoBatchSaved = true;
 
         batches.push({
             product,
             code,
             prodDateDisplay: formatShortDate(prodDateObj),
             expDateDisplay: formatShortDate(expDateObj),
+            expDayMonth: formatDayMonth(expDateObj),
             daysLeft: diffDays,
             stock: qty
         });
+        saveStoredBatches(batches);
 
-        // Simpan juga secara langsung ke database melalui TypCareController
         const expIso = `${expDateObj.getFullYear()}-${String(expDateObj.getMonth() + 1).padStart(2, '0')}-${String(expDateObj.getDate()).padStart(2, '0')}`;
         fetch('{{ route("admin.products.save") }}', {
             method: 'POST',
@@ -702,18 +1011,27 @@
             })
         }).catch(() => {});
 
-        qtyInput.value = 0;
         renderBatches();
-        updateBatchCodePreview();
+        openBatchSavedModal(qty, code);
     }
 
     function resetDemoData() {
         const today = new Date();
-        batches = buildRealtimeInitialBatches();
+        batches = [];
+        localStorage.removeItem('typ_herbal_admin_batches');
+        localStorage.removeItem('typ_herbal_orders');
+        localStorage.removeItem('typ_herbal_admin_products');
+        localStorage.removeItem('typ_herbal_cart');
+        demoBatchSaved = false;
         document.getElementById('product-variant').selectedIndex = 0;
         document.getElementById('prod-date').value = formatSlashDate(today);
-        document.getElementById('exp-date').value = formatSlashDate(addDaysToDate(today, 14));
+        document.getElementById('exp-date').value = formatSlashDate(addDaysToDate(today, 16));
         document.getElementById('prod-qty').value = '0';
+        closeFefoOrderModal();
+        closeFillBatchProductionModal();
+        closeBatchSavedModal();
+        closeBatchCannotSaveModal();
+        closeAttentionBatchModal();
         validateRealtimeDates();
         filterBatches('all');
     }
@@ -721,9 +1039,13 @@
     document.addEventListener('DOMContentLoaded', function () {
         const today = new Date();
         document.getElementById('prod-date').value = formatSlashDate(today);
-        document.getElementById('exp-date').value = formatSlashDate(addDaysToDate(today, 14));
+        document.getElementById('exp-date').value = formatSlashDate(addDaysToDate(today, 16));
         updateBatchCodePreview();
         renderBatches();
+
+        if (window.location.search.includes('open_attention=1')) {
+            openAttentionBatchModal();
+        }
     });
 </script>
 @endpush

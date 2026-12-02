@@ -86,7 +86,7 @@
         </div>
 
         <!-- Reset Data Demo -->
-        <button type="button" onclick="resetDemoData()" class="w-full px-5 py-3 text-left text-[13px] font-medium text-[#c8ddd0] hover:text-white hover:bg-white/[0.05] flex items-center gap-3 transition cursor-pointer">
+        <button type="button" onclick="openResetDemoConfirmModal()" class="w-full px-5 py-3 text-left text-[13px] font-medium text-[#c8ddd0] hover:text-white hover:bg-white/[0.05] flex items-center gap-3 transition cursor-pointer">
             <svg class="w-4 h-4 text-[#9abca7] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
                 <path d="M3 3v5h5"></path>
@@ -109,14 +109,136 @@
 
         <!-- Logout Button -->
         <div class="border-t border-white/10">
-            <a href="{{ route('logout') }}" class="w-full px-5 py-3.5 text-left text-[13px] font-medium text-[#c8ddd0] hover:text-white hover:bg-white/[0.05] flex items-center gap-3 transition">
+            <button type="button" onclick="openLogoutConfirmModal()" class="w-full px-5 py-3.5 text-left text-[13px] font-medium text-[#c8ddd0] hover:text-white hover:bg-white/[0.05] flex items-center gap-3 transition cursor-pointer">
                 <svg class="w-4 h-4 text-[#9abca7] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                     <polyline points="16 17 21 12 16 7"></polyline>
                     <line x1="21" y1="12" x2="9" y2="12"></line>
                 </svg>
                 <span>Logout</span>
-            </a>
+            </button>
         </div>
     </div>
 </aside>
+
+<!-- =================================================================== -->
+<!-- MODAL: Reset seluruh data demo? (media_1795781712092_1986abf7.png)  -->
+<!-- =================================================================== -->
+<div id="reset-demo-confirm-modal" onclick="if(event.target === this) closeResetDemoConfirmModal()" class="fixed inset-0 z-50 bg-black/45 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-[#e3ece5] w-full max-w-[540px] p-7 sm:p-8 shadow-2xl text-left">
+        <div class="flex items-start justify-between gap-4">
+            <h3 class="text-[25px] sm:text-[27px] font-bold text-[#143d23] tracking-tight leading-snug">
+                Reset seluruh data demo?
+            </h3>
+            <button
+                type="button"
+                onclick="closeResetDemoConfirmModal()"
+                class="bg-[#eaf0eb] hover:bg-[#dce6de] text-[#1d4d2e] font-bold text-[14px] px-5 py-2.5 rounded-xl transition cursor-pointer shrink-0"
+            >
+                Tutup
+            </button>
+        </div>
+
+        <p class="text-[15px] text-[#5e645d] mt-3 leading-relaxed">
+            Produk tambahan, stok, dan tahapan pesanan akan kembali ke kondisi awal. Tindakan ini hanya memengaruhi sesi prototipe.
+        </p>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <button
+                type="button"
+                onclick="closeResetDemoConfirmModal()"
+                class="bg-[#eaf0eb] hover:bg-[#dce6de] text-[#1d4d2e] font-bold text-[14.5px] px-5 py-3.5 rounded-xl text-left transition cursor-pointer"
+            >
+                Batal
+            </button>
+            <button
+                type="button"
+                onclick="confirmExecuteResetDemoData()"
+                class="bg-[#fdf0f0] hover:bg-[#fae2e2] text-[#b42323] font-bold text-[14.5px] px-5 py-3.5 rounded-xl text-left transition cursor-pointer"
+            >
+                Ya, reset data demo
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- =================================================================== -->
+<!-- MODAL: Keluar dari backoffice? (media_1795781712062_301cca5d.png)   -->
+<!-- =================================================================== -->
+<div id="logout-confirm-modal" onclick="if(event.target === this) closeLogoutConfirmModal()" class="fixed inset-0 z-50 bg-black/45 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-[#e3ece5] w-full max-w-[540px] p-7 sm:p-8 shadow-2xl text-left">
+        <div class="flex items-start justify-between gap-4">
+            <h3 class="text-[25px] sm:text-[27px] font-bold text-[#143d23] tracking-tight leading-snug">
+                Keluar dari backoffice?
+            </h3>
+            <button
+                type="button"
+                onclick="closeLogoutConfirmModal()"
+                class="bg-[#eaf0eb] hover:bg-[#dce6de] text-[#1d4d2e] font-bold text-[14px] px-5 py-2.5 rounded-xl transition cursor-pointer shrink-0"
+            >
+                Tutup
+            </button>
+        </div>
+
+        <p class="text-[15px] text-[#5e645d] mt-3 leading-relaxed">
+            Anda akan kembali ke portal login admin. Perubahan demo tetap tersimpan sampai data direset.
+        </p>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <button
+                type="button"
+                onclick="closeLogoutConfirmModal()"
+                class="bg-[#eaf0eb] hover:bg-[#dce6de] text-[#1d4d2e] font-bold text-[14.5px] px-5 py-3.5 rounded-xl text-left transition cursor-pointer"
+            >
+                Tetap di sini
+            </button>
+            <a
+                href="{{ route('logout') }}"
+                class="bg-[#fdf0f0] hover:bg-[#fae2e2] text-[#b42323] font-bold text-[14.5px] px-5 py-3.5 rounded-xl text-left transition block"
+            >
+                Ya, logout
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openResetDemoConfirmModal() {
+        const modal = document.getElementById('reset-demo-confirm-modal');
+        if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+    }
+
+    function closeResetDemoConfirmModal() {
+        const modal = document.getElementById('reset-demo-confirm-modal');
+        if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    }
+
+    function confirmExecuteResetDemoData() {
+        closeResetDemoConfirmModal();
+        if (typeof resetDemoData === 'function') {
+            resetDemoData();
+        }
+    }
+
+    function openLogoutConfirmModal() {
+        const modal = document.getElementById('logout-confirm-modal');
+        if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+    }
+
+    function closeLogoutConfirmModal() {
+        const modal = document.getElementById('logout-confirm-modal');
+        if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    }
+</script>

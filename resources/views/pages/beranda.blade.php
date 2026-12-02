@@ -88,38 +88,15 @@
                         Products
                     </a>
                     <a
-                        href="#orders"
+                        href="{{ route('orders') }}"
                         class="text-[#5c5953] hover:text-[#1e1e1c] font-medium px-4 py-2 rounded-full transition"
                     >
                         Orders
                     </a>
                 </nav>
 
-                <!-- Right: User Profile & Bag Icon -->
-                <div class="flex items-center gap-3.5">
-                    <div class="relative group">
-                        <button type="button" class="inline-flex items-center gap-2 text-xs font-medium text-[#3b3935] hover:text-[#1e1e1c] py-1 cursor-pointer focus:outline-none">
-                            <svg class="w-4 h-4 text-[#4a4843]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="12" cy="7" r="4"></circle>
-                            </svg>
-                            <span>{{ $shortName }}</span>
-                            <svg class="w-3.5 h-3.5 text-[#7a766e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </button>
-                    </div>
-
-                    <div class="h-4 w-px bg-[#e5dfd3]"></div>
-
-                    <button type="button" aria-label="Keranjang" class="text-[#3b3935] hover:text-[#24583c] p-1 transition cursor-pointer">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                            <line x1="3" y1="6" x2="21" y2="6"></line>
-                            <path d="M16 10a4 4 0 0 1-8 0"></path>
-                        </svg>
-                    </button>
-                </div>
+                <!-- Right: Interactive User Profile Dropdown & Bag Icon -->
+                @include('partials.user-dropdown')
             </header>
 
             <!-- Greeting & Date Section -->
@@ -245,30 +222,34 @@
                 @php
                     $suggestedItems = [
                         [
+                            'slug' => 'temulawak-honey',
                             'name' => 'Temulawak Honey',
                             'image' => '1.jpeg',
-                            'position' => 'object-[47%_66%]',
+                            'position' => 'object-[47%_75%]',
                             'volume' => '250 ml',
                             'price' => 'Rp 25.000',
                         ],
                         [
+                            'slug' => 'kunyit-asam-royal',
                             'name' => 'Kunyit Asam Royal',
                             'image' => '2.jpeg',
-                            'position' => 'object-[48%_42%]',
+                            'position' => 'object-[48%_45%]',
                             'volume' => '250 ml',
                             'price' => 'Rp 15.000',
                         ],
                         [
+                            'slug' => 'beras-kencur',
                             'name' => 'Beras Kencur Creamy',
                             'image' => '3.jpeg',
-                            'position' => 'object-[66%_70%]',
+                            'position' => 'object-[58%_78%]',
                             'volume' => '250 ml',
                             'price' => 'Rp 16.000',
                         ],
                         [
+                            'slug' => 'kunyit-asam-sirih',
                             'name' => 'Kunyit Asam Sirih',
                             'image' => '6.jpeg',
-                            'position' => 'object-[36%_53%]',
+                            'position' => 'object-[42%_64%]',
                             'volume' => '250 ml',
                             'price' => 'Rp 18.000',
                         ],
@@ -276,22 +257,22 @@
                 @endphp
                 <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     @foreach ($suggestedItems as $item)
-                        <div class="bg-white rounded-2xl border border-[#ece7dd] overflow-hidden flex h-[132px] xl:h-[138px] shadow-[0_1px_3px_rgba(0,0,0,0.02)] hover:border-[#d5cfc2] transition">
+                        <a href="{{ route('products', ['item' => $item['slug']]) }}" class="bg-white rounded-2xl border border-[#ece7dd] overflow-hidden flex h-[132px] xl:h-[138px] shadow-[0_1px_3px_rgba(0,0,0,0.02)] hover:border-[#2b6346] transition group">
                             <div class="w-[105px] xl:w-[112px] h-full relative shrink-0 overflow-hidden bg-[#f4efe6]">
                                 <img
                                     src="{{ asset('image/' . $item['image']) }}"
                                     alt="{{ $item['name'] }}"
-                                    class="w-full h-full object-cover {{ $item['position'] }}"
+                                    class="w-full h-full object-cover {{ $item['position'] }} group-hover:scale-105 transition duration-500"
                                 >
                             </div>
                             <div class="flex-1 p-4 flex flex-col justify-center">
-                                <h3 class="font-display text-[16.5px] xl:text-[17px] font-semibold text-[#1e1e1c] leading-snug">
+                                <h3 class="font-display text-[16.5px] xl:text-[17px] font-semibold text-[#1e1e1c] group-hover:text-[#24583c] leading-snug transition">
                                     {{ $item['name'] }}
                                 </h3>
                                 <p class="text-[11px] text-[#9a948a] mt-1">{{ $item['volume'] }}</p>
                                 <p class="text-xs font-bold text-[#24583c] mt-1.5">{{ $item['price'] }}</p>
                             </div>
-                        </div>
+                        </a>
                     @endforeach
                 </div>
             </section>

@@ -93,6 +93,22 @@ class TypCareController extends Controller
     }
 
     /**
+     * Tampilkan halaman Orders & Checkout Pelanggan.
+     */
+    public function orders()
+    {
+        return view('pages.orders');
+    }
+
+    /**
+     * Tampilkan halaman Pesanan Saya (Tracking Pelanggan).
+     */
+    public function myOrders()
+    {
+        return view('pages.my-orders');
+    }
+
+    /**
      * Proses Login Admin & Pelanggan langsung ke SQLite (Model Admin & Customer).
      */
     public function login(Request $request)
