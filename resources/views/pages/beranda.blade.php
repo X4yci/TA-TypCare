@@ -281,20 +281,28 @@
         <!-- Floating Chat Helper & Bottom Footer -->
         <div class="mt-6 xl:mt-8">
             <div class="flex items-center justify-end gap-3 mb-2.5">
-                <div class="bg-white border border-[#ece7dd] shadow-sm rounded-2xl px-5 py-2 text-xs font-semibold text-[#2c2a27]">
-                    Butuh bantuan? Tanya Sapa
-                </div>
                 <button
                     type="button"
-                    aria-label="Tanya Sapa"
-                    class="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-[#2b6346] hover:bg-[#23523a] text-white flex items-center justify-center shadow-md transition cursor-pointer"
+                    onclick="openSapaWelcomeModal()"
+                    class="sapa-btn-smooth bg-white hover:bg-[#f4f1ea] border border-[#ece7dd] hover:border-[#2b6346]/40 shadow-sm rounded-2xl px-5 py-2 text-xs font-semibold text-[#2c2a27] cursor-pointer"
                 >
-                    <svg class="w-4 h-4 xl:w-5 xl:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                        <line x1="9" y1="9" x2="15" y2="9"></line>
-                        <line x1="9" y1="13" x2="13" y2="13"></line>
-                    </svg>
+                    Butuh bantuan? Tanya Sapa
                 </button>
+                <div class="relative inline-flex items-center justify-center">
+                    <span class="sapa-pulse-ring absolute inset-0 rounded-full bg-[#2b6346] pointer-events-none"></span>
+                    <button
+                        type="button"
+                        onclick="openSapaWelcomeModal()"
+                        aria-label="Tanya Sapa"
+                        class="sapa-btn-smooth relative w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-[#2b6346] hover:bg-[#23523a] text-white flex items-center justify-center shadow-md hover:shadow-lg cursor-pointer"
+                    >
+                        <svg class="w-4 h-4 xl:w-5 xl:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            <line x1="9" y1="9" x2="15" y2="9"></line>
+                            <line x1="9" y1="13" x2="13" y2="13"></line>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             <!-- Footer Bar -->
@@ -305,6 +313,8 @@
             </footer>
         </div>
     </div>
+
+    @include('partials.sapa-ai-widget')
 
     <script>
         (function initBerandaRealtimeClock() {

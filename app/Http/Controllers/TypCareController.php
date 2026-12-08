@@ -385,87 +385,275 @@ class TypCareController extends Controller
     }
 
     /**
-     * AI Chatbot dengan konteks data produk langsung dari tabel products di SQLite.
+     * AI Chatbot dengan konteks data produk langsung dari database & katalog aktif TYP Herbal Drink.
      */
     public function chatbot(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'keluhan' => ['required', 'string', 'max:500'],
+            'keluhan' => ['required', 'string', 'max:1000'],
+            'history' => ['nullable', 'array', 'max:20'],
+            'history.*.role' => ['required_with:history', 'string', 'in:user,assistant'],
+            'history.*.text' => ['required_with:history', 'string', 'max:1000'],
         ]);
 
         $keluhan = trim($validated['keluhan']);
+        $history = $validated['history'] ?? [];
         $products = Product::where('stok', '>', 0)->get();
 
-        $konteksProduk = $products->map(function (Product $p) {
+        $catalogMenu = $this->getChatbotCatalogData();
+
+        $konteksDb = $products->map(function (Product $p) {
             return "- {$p->nama_barang} ({$p->ukuran}, Rp " . number_format($p->harga, 0, ',', '.') . ", Stok: {$p->stok}): "
                 . "Komposisi: {$p->komposisi} | Manfaat: {$p->manfaat_kesehatan} | Alergen/Pantangan: {$p->kandungan_alergen}";
         })->implode("\n");
 
+        $konteksKatalog = collect($catalogMenu)->map(function (array $item) {
+            return "- {$item['name']} ({$item['volume']}, Rp " . number_format($item['price'], 0, ',', '.') . "): "
+                . "Komposisi: {$item['komposisi']} | Manfaat: {$item['manfaat']} | Takaran: {$item['takaran']} | Alergen/Pantangan: {$item['alergen']}";
+        })->implode("\n");
+
+        $historyText = collect($history)->map(function (array $msg) {
+            $speaker = $msg['role'] === 'user' ? 'Pelanggan' : 'Sapa';
+            return "{$speaker}: {$msg['text']}";
+        })->implode("\n");
+
         $pakaiFallback = false;
+        $recommendedItems = $this->matchCatalogRecommendations($keluhan);
 
         try {
             $apiKey = config('services.gemini.api_key');
             if (empty($apiKey)) {
-                throw new \RuntimeException('API key belum diset, gunakan konteks fallback SQLite.');
+                throw new \RuntimeException('API key belum diset, gunakan asisten cerdas internal.');
             }
 
-            $prompt = "Anda adalah asisten herbal TYP-Care. Berikut katalog jamu aktif di database:\n{$konteksProduk}\n\n"
-                . "Berikan rekomendasi jamu yang tepat beserta informasi komposisi dan alergen/pantangan untuk keluhan: {$keluhan}";
+            $systemPrompt = "Kamu adalah Sapa, asisten herbal AI ramah dan profesional dari TYP Herbal Drink.\n"
+                . "Aturan penting:\n"
+                . "1. Jawab dalam bahasa Indonesia yang hangat, ringkas, dan natural seperti chatbot AI modern.\n"
+                . "2. Gunakan data produk nyata berikut (jangan mengarang produk di luar daftar):\n"
+                . "Katalog Utama TYP:\n{$konteksKatalog}\n"
+                . ($konteksDb !== '' ? "\nData Stok Database:\n{$konteksDb}\n" : '')
+                . "\n3. Suhu simpan seluruh jamu sejuk pada 16°C. Tekankan bahwa saran bersifat edukasi herbal, bukan diagnosis medis.\n"
+                . "4. Selalu sertakan catatan pantangan/alergen jika relevan dengan keluhan.\n\n"
+                . ($historyText !== '' ? "Riwayat percakapan:\n{$historyText}\n\n" : '')
+                . "Pesan terbaru pelanggan: {$keluhan}";
 
-            $response = Http::timeout(8)->post(
-                "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={$apiKey}",
+            $response = Http::timeout(10)->post(
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={$apiKey}",
                 [
                     'contents' => [
-                        ['parts' => [['text' => $prompt]]],
+                        ['parts' => [['text' => $systemPrompt]]],
                     ],
                 ]
             );
 
-            $jawaban = $response->json('candidates.0.content.parts.0.text')
-                ?? $this->fallbackFromSqlite($keluhan, $products);
+            $jawaban = trim((string) $response->json('candidates.0.content.parts.0.text'));
+            if ($jawaban === '') {
+                $pakaiFallback = true;
+                $jawaban = $this->buildSmartChatReply($keluhan, $products, $recommendedItems);
+            }
         } catch (Throwable) {
             $pakaiFallback = true;
-            $jawaban = $this->fallbackFromSqlite($keluhan, $products);
+            $jawaban = $this->buildSmartChatReply($keluhan, $products, $recommendedItems);
         }
 
         return response()->json([
             'keluhan' => $keluhan,
             'jawaban' => $jawaban,
+            'recommendations' => $recommendedItems,
             'menggunakan_fallback' => $pakaiFallback,
-            'jumlah_produk_konteks' => $products->count(),
+            'jumlah_produk_konteks' => max($products->count(), count($catalogMenu)),
         ]);
     }
 
     /**
-     * Fallback AI Chatbot yang membaca langsung data Product dari SQLite.
+     * Data katalog utama jamu TYP Herbal Drink untuk referensi AI Sapa.
      */
-    private function fallbackFromSqlite(string $keluhan, $products): string
+    private function getChatbotCatalogData(): array
+    {
+        return [
+            [
+                'slug' => 'kunyit-asam-royal',
+                'name' => 'Kunyit Asam Royal',
+                'volume' => '250 ml',
+                'price' => 15000,
+                'image' => '2.jpeg',
+                'category' => 'Daily Detox',
+                'komposisi' => 'Rimpang Kunyit Segar (55%), Asam Jawa Murni (20%), Gula Aren / Gula Jawa (18%), Kayu Manis & Sejumput Garam (7%).',
+                'manfaat' => 'Daily Detox & Antioksidan, membantu melancarkan pencernaan, meredakan nyeri haid, dan menyegarkan tubuh.',
+                'takaran' => '125 ml per saji (1/2 botol), 45 kkal, diminum pagi & sore setelah makan.',
+                'alergen' => 'Bagi penderita maag akut / asam lambung tinggi dianjurkan minum setelah makan.',
+                'keywords' => ['segar', 'detox', 'detoks', 'haid', 'menstruasi', 'antioksidan', 'kunyit', 'asam', 'pencernaan', 'kulit', 'asam manis'],
+            ],
+            [
+                'slug' => 'beras-kencur',
+                'name' => 'Beras Kencur Creamy',
+                'volume' => '250 ml',
+                'price' => 16000,
+                'image' => '3.jpeg',
+                'category' => 'Stamina',
+                'komposisi' => 'Sari Beras Putih Sangrai (40%), Rimpang Kencur Segar (30%), Gula Aren & Jahe Segar (20%), Asam Jawa & Kayu Secang (10%).',
+                'manfaat' => 'Memulihkan stamina, meredakan badan lelah dan pegal linu, menghangatkan ringan, serta menjaga nafsu makan.',
+                'takaran' => '125 ml per saji (1/2 botol), 75 kkal, kocok dahulu dan minum pagi / setelah beraktivitas.',
+                'alergen' => 'Mengandung sari beras dan gula alami; perhatikan asupan gula harian bagi penderita diabetes.',
+                'keywords' => ['lelah', 'capek', 'pegal', 'stamina', 'tenaga', 'olahraga', 'nafsu makan', 'beras', 'kencur', 'creamy', 'hangat'],
+            ],
+            [
+                'slug' => 'temulawak-honey',
+                'name' => 'Temulawak Honey',
+                'volume' => '500 ml',
+                'price' => 25000,
+                'image' => '1.jpeg',
+                'category' => 'Immunity Boots',
+                'komposisi' => 'Rimpang Temulawak Segar (50%), Madu Murni & Gula Aren (25%), Asam Jawa & Serai Wangi (15%), Jahe Emprit & Daun Pandan (10%).',
+                'manfaat' => 'Meningkatkan imunitas, memelihara fungsi hati (liver), menenangkan lambung, dan memberikan rasa hangat rempah.',
+                'takaran' => '125 ml per saji (1/4 botol), 60 kkal, diminum pagi & malam setelah makan.',
+                'alergen' => 'Mengandung madu alami; konsultasikan terlebih dahulu bagi penderita gangguan empedu.',
+                'keywords' => ['hangat', 'imun', 'imunitas', 'lambung', 'maag', 'liver', 'hati', 'temulawak', 'madu', 'pencernaan', 'masuk angin', 'dingin'],
+            ],
+            [
+                'slug' => 'kunyit-asam-sirih',
+                'name' => 'Kunyit Asam Sirih',
+                'volume' => '250 ml',
+                'price' => 18000,
+                'image' => '6.jpeg',
+                'category' => 'Daily Detox',
+                'komposisi' => 'Rimpang Kunyit Segar (45%), Daun Sirih Hijau Segar (25%), Asam Jawa Murni (15%), Gula Aren Organik (15%).',
+                'manfaat' => 'Menjaga kehangatan tubuh, mendukung metabolisme, antiseptik alami, dan membantu kesegaran tubuh dari dalam.',
+                'takaran' => '125 ml per saji (1/2 botol), 40 kkal, diminum pagi atau sore setelah makan.',
+                'alergen' => 'Konsumsi setelah makan bagi pemilik lambung sensitif.',
+                'keywords' => ['sirih', 'bau badan', 'metabolisme', 'hangat', 'antiseptik', 'detox', 'segar'],
+            ],
+            [
+                'slug' => 'jeruk-nipis-gula-batu',
+                'name' => 'Jeruk Nipis Gula Batu',
+                'volume' => '250 ml',
+                'price' => 15000,
+                'image' => '4.jpeg',
+                'category' => 'Immunity Boots',
+                'komposisi' => 'Air Mineral Murni (55%), Perasan Jeruk Nipis Segar (25%), Gula Batu Kristal Alami (18%), Sejumput Garam Mineral (2%).',
+                'manfaat' => 'Melegakan tenggorokan, mencukupi asupan Vitamin C alami, dan menyegarkan tubuh secara instan.',
+                'takaran' => '125 ml per saji (1/2 botol), 50 kkal, nikmati dingin di siang & sore setelah makan.',
+                'alergen' => 'Mengandung asam sitrus alami; hindari konsumsi saat perut kosong bagi penderita maag.',
+                'keywords' => ['segar', 'haus', 'tenggorokan', 'batuk', 'vitamin c', 'jeruk', 'nipis', 'gula batu', 'panas', 'siang'],
+            ],
+            [
+                'slug' => 'kunyit-asam-sirih-pinang-manjakani',
+                'name' => 'Kunyit Asam Sirih Pinang Manjakani',
+                'volume' => '250 ml',
+                'price' => 20000,
+                'image' => '5.jpeg',
+                'category' => 'Stamina',
+                'komposisi' => 'Rimpang Kunyit & Asam Jawa (40%), Daun Sirih Hijau Segar (25%), Ekstrak Pinang Muda & Manjakani (20%), Gula Aren Organik (15%).',
+                'manfaat' => 'Perawatan kewanitaan alami, menjaga vitalitas, dan membantu kenyamanan siklus bulanan.',
+                'takaran' => '125 ml per saji (1/2 botol), 45 kkal, diminum pagi/sore 2–3x seminggu setelah makan.',
+                'alergen' => 'Tidak disarankan untuk ibu hamil karena mengandung ekstrak pinang muda dan manjakani.',
+                'keywords' => ['wanita', 'kewanitaan', 'vitalitas', 'pinang', 'manjakani', 'keputihan', 'siklus'],
+            ],
+        ];
+    }
+
+    /**
+     * Cocokkan keluhan/kebutuhan pengguna ke produk katalog TYP.
+     */
+    private function matchCatalogRecommendations(string $keluhan): array
+    {
+        $teks = Str::lower($keluhan);
+        $catalog = $this->getChatbotCatalogData();
+
+        $scored = [];
+        foreach ($catalog as $item) {
+            $score = 0;
+            foreach ($item['keywords'] as $kw) {
+                if (Str::contains($teks, $kw)) {
+                    $score += 2;
+                }
+            }
+            if (Str::contains($teks, Str::lower($item['name']))) {
+                $score += 5;
+            }
+            if ($score > 0) {
+                $scored[] = ['score' => $score, 'item' => $item];
+            }
+        }
+
+        usort($scored, fn ($a, $b) => $b['score'] <=> $a['score']);
+
+        $top = array_map(fn ($entry) => $entry['item'], array_slice($scored, 0, 2));
+
+        // Jika pertanyaan umum tanpa kata kunci keluhan spesifik, tetap cek apakah perlu menyarankan produk
+        return $top;
+    }
+
+    /**
+     * Asisten AI Percakapan Cerdas Berbasis Konteks Produk & Pengetahuan Herbal TYP.
+     */
+    private function buildSmartChatReply(string $keluhan, $dbProducts, array $recommendedItems): string
     {
         $teks = Str::lower($keluhan);
 
-        $pilihan = $products->first(function (Product $p) use ($teks) {
-            if (Str::contains($teks, ['pegal', 'lelah', 'stamina', 'capek']) && Str::contains(Str::lower($p->nama_barang), 'beras kencur')) {
-                return true;
-            }
-            if (Str::contains($teks, ['imun', 'lambung', 'pencernaan', 'maag', 'hati']) && Str::contains(Str::lower($p->nama_barang), 'temulawak')) {
-                return true;
-            }
-            if (Str::contains($teks, ['masuk angin', 'dingin', 'flu', 'hangat', 'tenggorokan']) && Str::contains(Str::lower($p->nama_barang), 'jahe merah')) {
-                return true;
-            }
-            if (Str::contains($teks, ['detox', 'antioksidan', 'haid', 'segar']) && Str::contains(Str::lower($p->nama_barang), 'kunyit asam')) {
-                return true;
-            }
-
-            return false;
-        }) ?? $products->first();
-
-        if (! $pilihan) {
-            return 'Maaf, saat ini stok katalog jamu sedang diperbarui.';
+        // 1. Sapaan awal / basa-basi
+        if (preg_match('/^(halo|hai|hi|hey|selamat pagi|selamat siang|selamat sore|selamat malam|permisi|p)\b/i', trim($keluhan)) && Str::length($teks) <= 25) {
+            return "Halo! Saya Sapa, asisten herbal TYP Herbal Drink. Ceritakan apa yang sedang kamu rasakan hari ini (misalnya badan lelah, butuh yang hangat, atau ingin minuman segar), atau tanyakan tentang harga, komposisi, dan cara minum jamu kami.";
         }
 
-        return "Rekomendasi TYP-Care: {$pilihan->nama_barang} (Rp " . number_format($pilihan->harga, 0, ',', '.') . ", Stok: {$pilihan->stok} botol). "
-            . "Manfaat: {$pilihan->manfaat_kesehatan} | Komposisi: {$pilihan->komposisi} | Catatan Alergen/Pantangan: {$pilihan->kandungan_alergen}";
+        if (Str::contains($teks, ['terima kasih', 'makasih', 'thanks', 'sip', 'oke', 'mantap'])) {
+            return "Sama-sama! Jika nanti butuh rekomendasi jamu lagi atau ingin menanyakan takaran saji dan pantangan bahan, langsung chat Sapa di sini ya.";
+        }
+
+        // 2. Pertanyaan suhu penyimpanan / cara simpan / ketahanan
+        if (Str::contains($teks, ['suhu', 'simpan', 'kulkas', 'tahan', 'kedaluwarsa', 'expired', 'awet'])) {
+            return "Seluruh racikan TYP Herbal Drink diperas segar tanpa bahan pengawet. Simpan produk dalam kondisi sejuk pada suhu 16°C dan kocok perlahan sebelum diminum agar sari rimpang alami tercampur merata. Pengiriman kami juga dilengkapi filter FEFO (menolak batch <= 3 hari sebelum kedaluwarsa).";
+        }
+
+        // 3. Pertanyaan ibu hamil / maag / diabetes / alergen
+        if (Str::contains($teks, ['hamil', 'menyusui'])) {
+            return "Untuk ibu hamil, mohon hindari varian **Kunyit Asam Sirih Pinang Manjakani** karena mengandung ekstrak pinang muda dan manjakani. Sebagai alternatif yang lebih ringan, biasanya konsultasikan terlebih dahulu dengan dokter sebelum mengonsumsi **Beras Kencur Creamy** atau **Jeruk Nipis Gula Batu**.";
+        }
+
+        if (Str::contains($teks, ['maag', 'lambung', 'gerd', 'asam lambung', 'perih'])) {
+            return "Jika kamu memiliki keluhan lambung atau maag, pilihan paling ramah adalah **Temulawak Honey** (Rp 25.000 / 500 ml) karena rimpang temulawak membantu menenangkan lambung. Pastikan tetap mengonsumsi jamu **setelah makan** dan hindari minum Jeruk Nipis atau Kunyit Asam saat perut kosong.";
+        }
+
+        if (Str::contains($teks, ['diabetes', 'gula', 'kencing manis', 'diet'])) {
+            return "Racikan TYP menggunakan pemanis alami seperti gula aren organik, madu murni, dan gula batu (sekitar 40–75 kkal per saji 125 ml). Bagi yang membatasi asupan gula, disarankan mengambil takaran lebih kecil dan berkonsultasi dengan tenaga kesehatan, terutama untuk varian **Beras Kencur Creamy**.";
+        }
+
+        // 4. Pertanyaan daftar harga / menu / varian
+        if (Str::contains($teks, ['daftar', 'menu', 'varian', 'harga', 'semua jamu', 'jual apa', 'ada apa'])) {
+            return "Saat ini tersedia 6 racikan alami TYP Herbal Drink:\n"
+                . "• Kunyit Asam Royal (250 ml) — Rp 15.000 (Daily Detox)\n"
+                . "• Beras Kencur Creamy (250 ml) — Rp 16.000 (Stamina & Pegal Linu)\n"
+                . "• Temulawak Honey (500 ml) — Rp 25.000 (Imunitas & Pencernaan)\n"
+                . "• Kunyit Asam Sirih (250 ml) — Rp 18.000 (Metabolisme & Segar)\n"
+                . "• Jeruk Nipis Gula Batu (250 ml) — Rp 15.000 (Tenggorokan & Vitamin C)\n"
+                . "• Kunyit Asam Sirih Pinang Manjakani (250 ml) — Rp 20.000 (Vitalitas)\n\n"
+                . "Kamu sedang ingin fokus ke manfaat yang mana?";
+        }
+
+        // 5. Jika ada kecocokan produk berdasarkan keluhan atau nama produk
+        if (! empty($recommendedItems)) {
+            $primary = $recommendedItems[0];
+            $reply = "Berdasarkan kebutuhanmu, Sapa merekomendasikan **{$primary['name']}** ({$primary['volume']} · Rp " . number_format($primary['price'], 0, ',', '.') . ").\n\n"
+                . "• **Manfaat:** {$primary['manfaat']}\n"
+                . "• **Komposisi:** {$primary['komposisi']}\n"
+                . "• **Takaran:** {$primary['takaran']}\n"
+                . "• **Catatan:** {$primary['alergen']}";
+
+            if (isset($recommendedItems[1])) {
+                $sec = $recommendedItems[1];
+                $reply .= "\n\nAlternatif pendampingnya: **{$sec['name']}** ({$sec['volume']} · Rp " . number_format($sec['price'], 0, ',', '.') . ") untuk {$sec['manfaat']}";
+            }
+
+            return $reply;
+        }
+
+        // 6. Fallback umum yang tetap ramah & mengarahkan
+        $firstDb = $dbProducts->first();
+        if ($firstDb) {
+            return "Terima kasih sudah bercerita! Untuk menjaga kebugaran harianmu, kamu bisa mencoba **Kunyit Asam Royal** (untuk kesegaran & detoks), **Beras Kencur Creamy** (saat badan lelah), atau **Temulawak Honey** (untuk daya tahan & tubuh hangat). Coba sebutkan keluhanmu lebih spesifik—misalnya tenggorokan kurang nyaman, butuh penambah tenaga, atau alergi tertentu.";
+        }
+
+        return "Saya Sapa! Ceritakan keluhan atau sensasi yang sedang kamu cari (misalnya: badan lelah, butuh hangat, ingin segar, atau maag), nanti Sapa pilihkan racikan jamu TYP yang paling pas beserta takaran dan pantangannya.";
     }
 
     /**
